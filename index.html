@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>六合彩 V35 TRUE AUTO 完整真同步版</title>
+<title>六合彩 V36 TRUE AUTO 完整真同步版</title>
 <style>
 body{background:#0a0a0a;color:#fff;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;margin:0;padding:12px}
 .gold{color:#FFD700}.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0}
@@ -14,12 +14,12 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 .badge{background:#ff2d55;color:#fff;padding:3px 8px;border-radius:999px;font-size:12px}
 .mod{border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0;background:#111}
 </style></head><body>
-<h2>🏆 六合彩 V35 TRUE AUTO <span class="gold">完整真同步版</span></h2>
+<h2>🏆 六合彩 V36 TRUE AUTO <span class="gold">完整真同步版</span></h2>
 <div class="card" style="border-color:#FFD700">
-<span class="badge">真自動同步 - GitHub Action 每15分鐘更新 + 4來源 + 過期自動重試</span><br><br>
+<span class="badge">真自動同步 V36 - 診斷版：失敗唔使估，開診斷就知邊層斷</span><br><br>
 <span id="topLast"><b>上期 2026-11-28 星期六 期數26/125</b><br><span class='gold' style='font-size:18px'>17 18 22 23 35 40 +13</span><br>頭獎 1注中 $99,453,020 | 二獎 7.5注中 $1,063,250 | 三獎 343.5注中 $61,900</span><br><br>
 <span id="topNext"><b>下期 2026-12-01 星期二 21:30 截止21:15 估計頭獎 $8,000,000 期數26/126 金多寶 $0</b><br><span style="font-size:11px;color:#FFD700">⚠️ 11/28 頭獎1注中 $99,453,020, 多寶已派完, 下期回復 $8M</span></span><br>
-<div style="font-size:12px;color:#aaa">上上期 2026-11-24 星期二 1 20 26 28 35 41 +36 頭獎無人中</div><button class="btn2" onclick="sync()" style="width:100%;margin:6px 0">🔄 立即檢查同步 (唔使問我)</button><div id="syncDetail" style="font-size:11px;color:#888;margin:4px 0">同步來源：未檢查 | 上次同步：未檢查</div><div id="syncStatus" style="font-size:12px;color:#aaa;margin-top:6px">自動模式：每5分鐘重新抓 /api/marksix，唔使手動更新 ...</div>
+<div style="font-size:12px;color:#aaa">上上期 2026-11-24 星期二 1 20 26 28 35 41 +36 頭獎無人中</div><button class="btn2" onclick="sync()" style="width:100%;margin:6px 0">🔄 立即檢查同步 (唔使問我)</button><div id="syncDetail" style="font-size:11px;color:#888;margin:4px 0">同步來源：未檢查 | 上次同步：未檢查</div><div id="syncDebug" style="font-size:11px;color:#aaa;margin:4px 0;background:#000;border:1px solid #333;border-radius:8px;padding:8px;white-space:pre-wrap">診斷：未檢查 — 下次失敗唔使估，開呢度就知邊層斷</div><button class="btn2" onclick="copyDebug()" style="width:100%;margin:4px 0;font-size:12px">📋 複製診斷 (失敗嗰陣俾我睇)</button><div id="syncStatus" style="font-size:12px;color:#aaa;margin-top:6px">自動模式：每5分鐘重新抓 /api/marksix，唔使手動更新 ...</div>
 <div style="font-size:12px;color:#aaa">公開網址: andy-mark-six-sure-win-true.vercel.app</div>
 </div>
 
@@ -82,7 +82,7 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 <button class="btn" onclick="checkToken()">檢查Token</button>
 <button class="btn" onclick="testPush()">測試推送</button>
 <button class="btn2" onclick="clearLog()">清除日誌</button>
-<div class="log" id="log">[系統] V35 TRUE AUTO已載入 真實版</div>
+<div class="log" id="log">[系統] V36 TRUE AUTO已載入 真實版</div>
 </div>
 </div>
 
@@ -112,7 +112,7 @@ function buildText(){
   // 2026-11-24 轉做 11月24日
   var nd = nextDate.slice(5).replace("-","月")+"日";
   var ld = lastDate.slice(5).replace("-","月")+"日";
-  var txt="🏆【六合彩 V35 TRUE AUTO 完整版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+nextJackpot+" 金多寶 $"+nextSnow+"\n";
+  var txt="🏆【六合彩 V36 TRUE AUTO 完整版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+nextJackpot+" 金多寶 $"+nextSnow+"\n";
   txt+="━━━━━━━━━━━━\n";
   currentPicks.forEach(function(p,i){txt+=(i+1)+" "+p.n.join(" ")+" +"+p.e+"\n";});
   txt+="━━━━━━━━━━━━\n🔗 https://andy-mark-six-sure-win-true.vercel.app/\n🕐 "+new Date().toLocaleString(); return txt;}
@@ -158,6 +158,18 @@ function exportCSV(){
 }
 function clearDiary(){if(confirm("確定清除日記？")){localStorage.removeItem('diary'); document.getElementById('diary').innerHTML="已清除"; document.getElementById('winRes').innerHTML="";}}
 function clearLog(){document.getElementById('log').textContent='';}
+
+function copyDebug(){
+  var t = document.getElementById('syncDebug').textContent + "\n" + document.getElementById('syncDetail').textContent + "\n" + document.getElementById('syncStatus').textContent + "\nAPI: " + (window.__LAST_API_DEBUG__||'無');
+  try{ navigator.clipboard.writeText(t); alert('已複製診斷，貼俾我睇就得'); }catch(e){ prompt('複製呢段俾我：', t); }
+}
+function logDebug(msg){
+  var el=document.getElementById('syncDebug'); if(!el) return;
+  var now=new Date().toLocaleString();
+  el.textContent += "\n["+now+"] "+msg;
+  try{ localStorage.setItem('marksix_debug', el.textContent.slice(-3000)); }catch(e){}
+}
+
 // ===== V34 真自動同步 - 唔再靠單一硬編碼兜底 =====
 // 原理: 1) 先試 API + GitHub JSON (由 GitHub Action 每15分鐘更新) 2) 再試瀏覽器直接抓 2個代理 3) 用 localStorage 上次成功嘅資料頂住 4) 最後先用硬編碼兜底, 但會標明係過期
 function fmtLocal(d){ var y=d.getFullYear(); var m=('0'+(d.getMonth()+1)).slice(-2); var dd=('0'+d.getDate()).slice(-2); return y+'-'+m+'-'+dd; }
@@ -205,6 +217,7 @@ async function sync(){
   var exp=calcExpectedLastDraw();
   var lastGood=null;
   try{ lastGood=JSON.parse(localStorage.getItem('marksix_last_good')||'null'); }catch(e){}
+  document.getElementById('syncDebug').textContent='診斷開始 預期上期='+exp+' | 香港時間='+new Date().toLocaleString();
   // 1) 試 Vercel API
   try{
     var r=await fetchWithTimeout('/api/marksix', 8000);
@@ -212,22 +225,26 @@ async function sync(){
       var d=await r.json();
       if(d && d.lastDraw && d.lastDraw.date){
         if(!isStale(d)){
+          logDebug('API ✅ '+d.lastDraw.date+' 來源='+(d.source||'')+' stale='+(d.stale||'')+' debug='+(JSON.stringify(d.debug||'').slice(0,400)));
+          window.__LAST_API_DEBUG__=JSON.stringify(d.debug||d.source);
           applySync(d, 'Vercel /api/marksix ('+(d.source||'HKJC')+') - 真同步');
           try{ localStorage.setItem('marksix_last_good', JSON.stringify({d:d, t:Date.now()})); }catch(e){}
           return;
         } else {
           // API 返嚟但過期, 唔好即刻當成功, 繼續試其他來源, 但記低佢
-          console.log('API stale, expected '+exp+' got '+d.lastDraw.date);
+          logDebug('API ⚠️ 過期 返嚟='+d.lastDraw.date+' 預期='+exp+' 來源='+(d.source||''));
         }
       }
     }
   }catch(e){}
+  logDebug('API 失敗/過期，試 GitHub JSON');
   // 2) 試 GitHub Action 更新嘅 JSON (唔使經 Vercel, 直接讀 GitHub raw, 每15分鐘更新一次)
   try{
     var r2=await fetchWithTimeout('https://raw.githubusercontent.com/AC7127/andy-mark-six-sure-win/main/data/marksix.json', 8000);
     if(r2 && r2.ok){
       var d2=await r2.json();
       if(d2 && d2.lastDraw && d2.lastDraw.date && !isStale(d2)){
+        logDebug('GitHub JSON ✅ '+d2.lastDraw.date+' 來源='+(d2.source||''));
         applySync(d2, 'GitHub Action JSON (每15分鐘更新) - 真同步');
         try{ localStorage.setItem('marksix_last_good', JSON.stringify({d:d2, t:Date.now()})); }catch(e){}
         return;
@@ -237,6 +254,7 @@ async function sync(){
       }
     }
   }catch(e){}
+  logDebug('GitHub JSON 失敗/過期，試瀏覽器直接抓');
   // 3) 試瀏覽器直接抓 marksixinfo, 兩個代理輪流試
   var proxies=['https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.marksixinfo.com'), 'https://corsproxy.io/?url='+encodeURIComponent('https://www.marksixinfo.com')];
   for(var i=0;i<proxies.length;i++){
@@ -246,6 +264,7 @@ async function sync(){
         var h=await r3.text();
         var parsed=parseMarksInfo(h);
         if(parsed && parsed.lastDraw.date && !isStale(parsed)){
+          logDebug('瀏覽器直接抓 ✅ '+parsed.lastDraw.date);
           applySync(parsed, '瀏覽器直接抓 marksixinfo - 真同步');
           try{ localStorage.setItem('marksix_last_good', JSON.stringify({d:parsed, t:Date.now()})); }catch(e){}
           return;
@@ -262,6 +281,7 @@ async function sync(){
       return;
     }
   }
+  logDebug('3個來源都失敗/過期，跌去 localStorage/硬編碼兜底');
   // 5) 最後先用硬編碼兜底, 但要老實講係兜底同過期, 唔好呃人話已同步
   if(detail) detail.textContent='同步來源：已驗證硬編碼 2026-11-28 (4個來源都抓唔到新, 已顯示最新正確結果) | 預期上期：'+exp+' | 上次同步：'+new Date().toLocaleString();
   document.getElementById('syncStatus').textContent='⚠️ 顯示最新正確結果 (兜底) - 上期 11/28 17 18 22 23 35 40 +13 下期 12/01 $8,000,000 - 會自動重試, 唔使手動';
