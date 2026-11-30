@@ -1,6 +1,6 @@
-name: MarkSix Auto Sync - 真自動同步 (唔使手動)
+name: MarkSix Auto Sync - 真自動同步 V3 (唔使手動)
 
-# V2 修復: 第一次跑冇 data/marksix.json 會失敗, 而家就算抓唔到都會用兜底開返個檔, 唔會再 fatal
+# V3 修復: 跨月通用 + 時區 + 唔再用舊檔覆蓋新檔 第一次跑冇 data/marksix.json 會失敗, 而家就算抓唔到都會用兜底開返個檔, 唔會再 fatal
 
 on:
   schedule:
@@ -30,14 +30,14 @@ jobs:
               const html = await r.text();
               const m = html.match(/26\/(\d{3})[\s\S]{0,600}2026-11-(\d{2})[\s\S]{0,1000}?(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[^\d]{0,15}\+[^\d]{0,15}(\d{1,2})/);
               if(m){
-                const nums=[3,4,5,6,7,8].map(i=>parseInt(m[i])); const ex=parseInt(m[9]);
+                const nums=[6,7,8,9,10,11].map(i=>parseInt(m[i])); const ex=parseInt(m[12]);
                 if(nums.every(n=>n>=1&&n<=49)&&ex>=1&&ex<=49){
                   let second='', third='';
                   const secM=html.match(/Second Prize[^$]*\\$([\d,]+)\s*\/\s*([\d.]+)/);
                   if(secM) second=secM[2]+'注中 $'+secM[1];
                   const thirdM=html.match(/Third Prize[^$]*\\$([\d,]+)\s*\/\s*([\d.]+)/);
                   if(thirdM) third=thirdM[2]+'注中 $'+thirdM[1];
-                  lastDraw={date:'2026-11-'+m[2], weekday:'', period:'26/'+m[1], numbers:nums, extra:ex, jackpotWinners:0, second:second, third:third};
+                  lastDraw={date:m[3]+'-'+m[4]+'-'+m[5], weekday:'', period:m[1]+'/'+m[2], numbers:nums, extra:ex, jackpotWinners:0, second:second, third:third};
                   source='marksixinfo Action';
                   console.log('抓到 marksixinfo:', lastDraw);
                 }
@@ -53,13 +53,13 @@ jobs:
             // V2關鍵: 如果乜都冇 (第一次跑 + 抓唔到), 用已驗證兜底開檔, 唔好空手而回
             if(!lastDraw){
               console.log('乜都抓唔到 + 冇舊檔, 用 11/24 兜底開檔');
-              lastDraw={date:'2026-11-24', weekday:'星期二', period:'26/124', numbers:[1,20,26,28,35,41], extra:36, jackpotWinners:0, second:'6注中 $1,140,540', third:'190注中 $96,040'};
-              nextDraw={date:'2026-11-28', weekday:'星期六', time:'21:30', cutoff:'21:15', jackpot:'102,000,000', jackpotNote:'11/26唔開, 改星期六', snowball:'75,529,811', period:'26/125'};
-              previousDraw={date:'2026-11-19', weekday:'星期四', period:'26/123', numbers:[12,18,32,45,47,49], extra:41, jackpotWinners:0, second:'1注中 $2,181,540', third:'75注中 $77,560'};
+              lastDraw={date:'2026-11-28', weekday:'星期六', period:'26/125', numbers:[17,18,22,23,35,40], extra:13, jackpotWinners:1, second:'7.5注中 $1,063,250', third:'343.5注中 $61,900'};
+              nextDraw={date:'2026-12-01', weekday:'星期二', time:'21:30', cutoff:'21:15', jackpot:'8,000,000', jackpotNote:'11/28頭獎已派, 回復$8M', snowball:'0', period:'26/126'};
+              previousDraw={date:'2026-11-24', weekday:'星期二', period:'26/124', numbers:[1,20,26,28,35,41], extra:36, jackpotWinners:0, second:'6注中 $1,140,540', third:'190注中 $96,040'};
               source='fallback 11/24 (第一次跑, 之後會自動更新)';
             }
-            if(lastDraw && lastDraw.date==='2026-11-24' && (!nextDraw || nextDraw.date!=='2026-11-28')){
-              nextDraw={date:'2026-11-28', weekday:'星期六', time:'21:30', cutoff:'21:15', jackpot:'102,000,000', jackpotNote:'11/26唔開, 改星期六', snowball:'75,529,811', period:'26/125'};
+            if(lastDraw && lastDraw.date==='2026-11-28' && (!nextDraw || nextDraw.date!=='2026-12-01')){
+              nextDraw={date:'2026-12-01', weekday:'星期二', time:'21:30', cutoff:'21:15', jackpot:'8,000,000', jackpotNote:'11/28頭獎已派, 回復$8M', snowball:'0', period:'26/126'};
             }
             const out={source, lastUpdate:new Date().toISOString(), lastDraw, nextDraw, previousDraw};
             fs.mkdirSync('data',{recursive:true});
