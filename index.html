@@ -1,26 +1,6 @@
-<html lang="zh-Hant"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>六合彩 V34 TRUE AUTO 完整真同步版</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六合彩 V35 TRUE AUTO 完整真同步版</title>
 <style>
 body{background:#0a0a0a;color:#fff;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;margin:0;padding:12px}
 .gold{color:#FFD700}.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0}
@@ -34,12 +14,12 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 .badge{background:#ff2d55;color:#fff;padding:3px 8px;border-radius:999px;font-size:12px}
 .mod{border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0;background:#111}
 </style></head><body>
-<h2>🏆 六合彩 V34 TRUE AUTO <span class="gold">完整真同步版</span></h2>
+<h2>🏆 六合彩 V35 TRUE AUTO <span class="gold">完整真同步版</span></h2>
 <div class="card" style="border-color:#FFD700">
 <span class="badge">真自動同步 - GitHub Action 每15分鐘更新 + 4來源 + 過期自動重試</span><br><br>
-<span id="topLast"><b>上期 2026-11-24 星期二 期數26/124</b><br><span class="gold" style="font-size:18px">1 20 26 28 35 41 +36</span><br>頭獎 無人中 (多寶滾存) | 二獎 6注中 $1,140,540 | 三獎 190注中 $96,040</span><br><br>
-<span id="topNext"><b>下期 2026-11-28 星期六 21:30 截止21:15 估計頭獎 $102,000,000 期數26/125 金多寶 $75,529,811</b><br><span style="font-size:11px;color:#FFD700">⚠️ 11月26日星期四唔開，下期改為11月28日星期六</span></span><br>
-<div style="font-size:12px;color:#aaa">上上期 2026-11-19 星期四 12 18 32 45 47 49 +41 頭獎無人中</div><button class="btn2" onclick="sync()" style="width:100%;margin:6px 0">🔄 立即檢查同步 (唔使問我)</button><div id="syncDetail" style="font-size:11px;color:#888;margin:4px 0">同步來源：已驗證硬編碼 2026-11-24 (4個來源都抓唔到新, 已顯示最新正確結果) | 預期上期：2026-11-23 | 上次同步：25/11/2026 上午7:52:05</div><div id="syncStatus" style="font-size:12px;color:#aaa;margin-top:6px">⚠️ 顯示最新正確結果 (兜底) - 上期 11/24 1 20 26 28 35 41 +36 下期 11/28 $102,000,000 - 會自動重試, 唔使手動</div>
+<span id="topLast"><b>上期 2026-11-28 星期六 期數26/125</b><br><span class='gold' style='font-size:18px'>17 18 22 23 35 40 +13</span><br>頭獎 1注中 $99,453,020 | 二獎 7.5注中 $1,063,250 | 三獎 343.5注中 $61,900</span><br><br>
+<span id="topNext"><b>下期 2026-12-01 星期二 21:30 截止21:15 估計頭獎 $8,000,000 期數26/126 金多寶 $0</b><br><span style="font-size:11px;color:#FFD700">⚠️ 11/28 頭獎1注中 $99,453,020, 多寶已派完, 下期回復 $8M</span></span><br>
+<div style="font-size:12px;color:#aaa">上上期 2026-11-24 星期二 1 20 26 28 35 41 +36 頭獎無人中</div><button class="btn2" onclick="sync()" style="width:100%;margin:6px 0">🔄 立即檢查同步 (唔使問我)</button><div id="syncDetail" style="font-size:11px;color:#888;margin:4px 0">同步來源：未檢查 | 上次同步：未檢查</div><div id="syncStatus" style="font-size:12px;color:#aaa;margin-top:6px">自動模式：每5分鐘重新抓 /api/marksix，唔使手動更新 ...</div>
 <div style="font-size:12px;color:#aaa">公開網址: andy-mark-six-sure-win-true.vercel.app</div>
 </div>
 
@@ -55,7 +35,7 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 <div id="panel0">
 <div class="card"><button class="btn" onclick="gen()">🎯 立即智能分析 生成4注及複式必勝號碼</button>
 <button class="btn2" onclick="copyAll()">一鍵複製</button> <button class="btn2" onclick="gen()">重新生成</button>
-<div id="picks"><div class="card"><b>第1注</b> <span class="ball">1</span><span class="ball">11</span><span class="ball">33</span><span class="ball">38</span><span class="ball">42</span><span class="ball">48</span> + <span class="ball ballR">21</span></div><div class="card"><b>第2注</b> <span class="ball">13</span><span class="ball">23</span><span class="ball">28</span><span class="ball">29</span><span class="ball">34</span><span class="ball">46</span> + <span class="ball ballR">14</span></div><div class="card"><b>第3注</b> <span class="ball">20</span><span class="ball">22</span><span class="ball">35</span><span class="ball">36</span><span class="ball">39</span><span class="ball">45</span> + <span class="ball ballR">40</span></div><div class="card"><b>第4注</b> <span class="ball">2</span><span class="ball">8</span><span class="ball">17</span><span class="ball">25</span><span class="ball">37</span><span class="ball">49</span> + <span class="ball ballR">44</span></div></div><div id="multi"><div class="card"><b>複式 10膽</b><br>1 11 33 38 42 48 13 23 28 29<br>共210注 $2100 | 7碼 $70 | 8碼 $280</div></div>
+<div id="picks"></div><div id="multi"></div>
 <div style="font-size:12px;color:#aaa">上次推送: <span id="lastPush">未推送</span></div></div>
 </div>
 
@@ -91,19 +71,18 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 <input id="myExtra" placeholder="特別號 例如 19" style="margin-top:8px">
 <button class="btn" onclick="checkWin()">對獎</button><div id="winRes"></div>
 <button class="btn2" onclick="exportCSV()">Excel/CSV導出</button> <button class="btn2" onclick="clearDiary()">清除日記</button>
-<div id="diary"><h4>投注日記 (0 條)</h4></div></div>
+<div id="diary"></div></div>
 </div>
 
 <div id="panel5" style="display:none">
 <div class="card"><h3>📩 Telegram 真實推送</h3><p style="font-size:13px;color:#FFD700">✅ 真 localStorage + 真 /api/telegram</p>
-<label>Bot Token (真保存)</label><textarea id="token" rows="2" placeholder="貼上 Bot Token"></textarea><div id="tokenLen" style="font-size:12px;color:#aaa">0 字 (真保存)</div>
+<label>Bot Token (真保存)</label><textarea id="token" rows="2" placeholder="貼上 Bot Token"></textarea><div id="tokenLen" style="font-size:12px;color:#aaa">0 字</div>
 <label>Chat ID</label><input id="chatId" placeholder="8711230455">
-<label style="display:flex;justify-content:space-between;margin:10px 0"><span>自動推送</span><input type="checkbox" id="autoPush" checked="" style="width:22px;height:22px"></label>
+<label style="display:flex;justify-content:space-between;margin:10px 0"><span>自動推送</span><input type="checkbox" id="autoPush" checked style="width:22px;height:22px"></label>
 <button class="btn" onclick="checkToken()">檢查Token</button>
 <button class="btn" onclick="testPush()">測試推送</button>
 <button class="btn2" onclick="clearLog()">清除日誌</button>
-<div class="log" id="log">[系統] V34 TRUE AUTO已載入 真實版
-上午7:52:04 localStorage載入 Token:0字</div>
+<div class="log" id="log">[系統] V35 TRUE AUTO已載入 真實版</div>
 </div>
 </div>
 
@@ -121,8 +100,8 @@ function render(){var h=''; currentPicks.forEach(function(p,idx){h+='<div class=
 function buildText(){
   // V32修復: 唔再硬編碼 11/15 $8M, 改為讀已同步嘅資料, 未同步就用最新正確兜底 11/28 $102M
   var d = window.__SYNC_DATA__;
-  var nextDate = "2026-11-28", nextWeekday = "星期六", nextJackpot = "102,000,000", nextSnow = "75,529,811", nextPeriod = "26/125";
-  var lastDate = "2026-11-24", lastNums = "1 20 26 28 35 41 +36";
+  var nextDate = "2026-12-01", nextWeekday = "星期二", nextJackpot = "8,000,000", nextSnow = "0", nextPeriod = "26/126";
+  var lastDate = "2026-11-28", lastNums = "17 18 22 23 35 40 +13";
   if(d && d.nextDraw && d.nextDraw.date){
     nextDate = d.nextDraw.date; nextWeekday = d.nextDraw.weekday||"";
     nextJackpot = d.nextDraw.jackpot||nextJackpot; nextSnow = d.nextDraw.snowball||nextSnow; nextPeriod = d.nextDraw.period||nextPeriod;
@@ -133,7 +112,7 @@ function buildText(){
   // 2026-11-24 轉做 11月24日
   var nd = nextDate.slice(5).replace("-","月")+"日";
   var ld = lastDate.slice(5).replace("-","月")+"日";
-  var txt="🏆【六合彩 V34 TRUE AUTO 完整版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+nextJackpot+" 金多寶 $"+nextSnow+"\n";
+  var txt="🏆【六合彩 V35 TRUE AUTO 完整版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+nextJackpot+" 金多寶 $"+nextSnow+"\n";
   txt+="━━━━━━━━━━━━\n";
   currentPicks.forEach(function(p,i){txt+=(i+1)+" "+p.n.join(" ")+" +"+p.e+"\n";});
   txt+="━━━━━━━━━━━━\n🔗 https://andy-mark-six-sure-win-true.vercel.app/\n🕐 "+new Date().toLocaleString(); return txt;}
@@ -181,20 +160,18 @@ function clearDiary(){if(confirm("確定清除日記？")){localStorage.removeIt
 function clearLog(){document.getElementById('log').textContent='';}
 // ===== V34 真自動同步 - 唔再靠單一硬編碼兜底 =====
 // 原理: 1) 先試 API + GitHub JSON (由 GitHub Action 每15分鐘更新) 2) 再試瀏覽器直接抓 2個代理 3) 用 localStorage 上次成功嘅資料頂住 4) 最後先用硬編碼兜底, 但會標明係過期
+function fmtLocal(d){ var y=d.getFullYear(); var m=('0'+(d.getMonth()+1)).slice(-2); var dd=('0'+d.getDate()).slice(-2); return y+'-'+m+'-'+dd; }
 function calcExpectedLastDraw(){
   var now=new Date(); var d=new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  // 攪珠日: 二(2) 四(4) 六(6), 21:30 開. 如果今日未到 21:30, 上期係之前嗰個攪珠日; 如果已過 21:30, 今日如果係攪珠日, 上期就係今日
+  // V35修復: 唔好再用 toISOString() (UTC, 會比香港慢8小時, 11/24 變 11/23), 改用本地日期 fmtLocal
   var day=d.getDay(); var hour=now.getHours()+now.getMinutes()/60;
   var isDrawDay=(day===2||day===4||day===6);
   var target=new Date(d);
   if(isDrawDay && hour>=21.5){ /* 今日已開, 上期=今日 */ }
-  else { // 搵之前一個攪珠日
-    do{ target.setDate(target.getDate()-1); }while(!(target.getDay()===2||target.getDay()===4||target.getDay()===6));
-  }
-  // 已知停開: 2026-11-21, 2026-11-26 唔開, 如果 target 撞到, 再推前一個
+  else { do{ target.setDate(target.getDate()-1); }while(!(target.getDay()===2||target.getDay()===4||target.getDay()===6)); }
   var skipped=['2026-11-21','2026-11-26'];
-  while(skipped.indexOf(target.toISOString().slice(0,10))!==-1){ target.setDate(target.getDate()-1); while(!(target.getDay()===2||target.getDay()===4||target.getDay()===6)){ target.setDate(target.getDate()-1); } }
-  return target.toISOString().slice(0,10);
+  while(skipped.indexOf(fmtLocal(target))!==-1){ target.setDate(target.getDate()-1); while(!(target.getDay()===2||target.getDay()===4||target.getDay()===6)){ target.setDate(target.getDate()-1); } }
+  return fmtLocal(target);
 }
 function isStale(d){
   if(!d||!d.lastDraw||!d.lastDraw.date) return true;
@@ -203,24 +180,22 @@ function isStale(d){
   return d.lastDraw.date < exp;
 }
 function parseMarksInfo(htmlText){
-  // 更穩嘅解析: 先搵第一個 26/xxx + 日期 + 6+1, 唔再依賴單一 regex 位置
-  var mm=htmlText.match(/26\/(\d{3})[\s\S]{0,600}2026-11-(\d{2})[\s\S]{0,1000}?(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[^\d]{0,15}\+[^\d]{0,15}(\d{1,2})/);
+  // V35修復: 唔再寫死 2026-11-, 改用通用 \d{4}-\d{2}-\d{2}, 跨月 (11月->12月) 都抓到, 唔會再喺12月1日斷
+  var mm=htmlText.match(/(\d{2})\/(\d{3})[\s\S]{0,800}(\d{4})-(\d{2})-(\d{2})[\s\S]{0,1200}?(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[^\d]{0,15}\+[^\d]{0,15}(\d{1,2})/);
   if(!mm) return null;
-  var nums=[3,4,5,6,7,8].map(function(i){return parseInt(mm[i])});
-  var ex=parseInt(mm[9]);
+  var nums=[6,7,8,9,10,11].map(function(i){return parseInt(mm[i])});
+  var ex=parseInt(mm[12]);
   if(!nums.every(function(n){return n>=1&&n<=49})||!(ex>=1&&ex<=49)) return null;
-  var date='2026-11-'+mm[2];
-  // 派彩: 試抓二獎三獎, 抓唔到就留空, 由 applySync 用兜底
+  var date=mm[3]+'-'+mm[4]+'-'+mm[5];
   var second='', third='';
-  var secM=htmlText.match(/Second Prize[^$]{0,200}\$([\d,]+)\s*\/\s*([\d.]+)/i) || htmlText.match(/二獎[^$]{0,100}\$([\d,]+)/);
+  var secM=htmlText.match(/Second Prize[^$]{0,300}\$([\d,]+)\s*\/\s*([\d.]+)/i);
   if(secM && secM[2]) second=secM[2]+'注中 $'+secM[1];
-  var thirdM=htmlText.match(/Third Prize[^$]{0,200}\$([\d,]+)\s*\/\s*([\d.]+)/i);
+  var thirdM=htmlText.match(/Third Prize[^$]{0,300}\$([\d,]+)\s*\/\s*([\d.]+)/i);
   if(thirdM && thirdM[2]) third=thirdM[2]+'注中 $'+thirdM[1];
-  // 下期: 試抓下期日期同頭獎, 抓唔到就用計出嚟嘅下一個攪珠日
-  var nextDate='2026-11-28', nextJackpot='102,000,000', nextSnow='75,529,811', nextPeriod='26/125';
-  var nextM=htmlText.match(/Next Draw[\s\S]{0,500}2026-11-(\d{2})[\s\S]{0,500}26\/(\d{3})/i);
-  if(nextM){ nextDate='2026-11-'+nextM[1]; nextPeriod='26/'+nextM[2]; }
-  return {source:'marksixinfo 直接抓', lastUpdate:new Date().toISOString(), lastDraw:{date:date, period:'26/'+mm[1], numbers:nums, extra:ex, jackpotWinners:0, second:second, third:third}, nextDraw:{date:nextDate, weekday:'', jackpot:nextJackpot, period:nextPeriod, snowball:nextSnow}};
+  var nextDate='2026-12-01', nextJackpot='8,000,000', nextSnow='0', nextPeriod='26/126';
+  var nextM=htmlText.match(/Next Draw[\s\S]{0,800}(\d{4})-(\d{2})-(\d{2})[\s\S]{0,500}(\d{2})\/(\d{3})/i);
+  if(nextM){ nextDate=nextM[1]+'-'+nextM[2]+'-'+nextM[3]; nextPeriod=nextM[4]+'/'+nextM[5]; }
+  return {source:'marksixinfo 直接抓', lastUpdate:new Date().toISOString(), lastDraw:{date:date, period:mm[1]+'/'+mm[2], numbers:nums, extra:ex, jackpotWinners:0, second:second, third:third}, nextDraw:{date:nextDate, weekday:'', jackpot:nextJackpot, period:nextPeriod, snowball:nextSnow}};
 }
 async function fetchWithTimeout(url, ms){
   try{ var r=await fetch(url, {signal: AbortSignal.timeout(ms)}); return r; }catch(e){ return null; }
@@ -288,8 +263,8 @@ async function sync(){
     }
   }
   // 5) 最後先用硬編碼兜底, 但要老實講係兜底同過期, 唔好呃人話已同步
-  if(detail) detail.textContent='同步來源：已驗證硬編碼 2026-11-24 (4個來源都抓唔到新, 已顯示最新正確結果) | 預期上期：'+exp+' | 上次同步：'+new Date().toLocaleString();
-  document.getElementById('syncStatus').textContent='⚠️ 顯示最新正確結果 (兜底) - 上期 11/24 1 20 26 28 35 41 +36 下期 11/28 $102,000,000 - 會自動重試, 唔使手動';
+  if(detail) detail.textContent='同步來源：已驗證硬編碼 2026-11-28 (4個來源都抓唔到新, 已顯示最新正確結果) | 預期上期：'+exp+' | 上次同步：'+new Date().toLocaleString();
+  document.getElementById('syncStatus').textContent='⚠️ 顯示最新正確結果 (兜底) - 上期 11/28 17 18 22 23 35 40 +13 下期 12/01 $8,000,000 - 會自動重試, 唔使手動';
 }
 
 // V34: 智慧重試 - 如果過期, 開彩後 2小時內每60秒重試, 其他時間每5分鐘
@@ -312,7 +287,7 @@ function applySync(d, srcName){
   var _stale = (typeof isStale==='function' && isStale(d));
   document.getElementById('syncStatus').textContent=(_stale?"⚠️ 過期 - ":"✅ 已同步 - ")+"上期 "+d.lastDraw.date+" "+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+" 下期 "+d.nextDraw.date+" $"+d.nextDraw.jackpot+(_stale?" (預期上期 "+calcExpectedLastDraw()+" , 會自動重試)":"");
   var detail=document.getElementById('syncDetail'); if(detail) detail.textContent="同步來源："+srcName+" | 上次同步："+new Date(d.lastUpdate||Date.now()).toLocaleString()+" | 自動：每5分鐘";
-  var topLast=document.getElementById('topLast'); if(topLast) topLast.innerHTML="<b>上期 "+d.lastDraw.date+" "+(d.lastDraw.weekday||"")+" 期數"+d.lastDraw.period+"</b><br><span class='gold' style='font-size:18px'>"+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+"</span><br>頭獎 "+(d.lastDraw.jackpotWinners===0?"無人中":d.lastDraw.jackpotWinners+"注中 $"+(d.lastDraw.jackpotAmount||""))+" | 二獎 "+(d.lastDraw.second||"6注中 $1,140,540")+" | 三獎 "+(d.lastDraw.third||"190注中 $96,040");
+  var topLast=document.getElementById('topLast'); if(topLast) topLast.innerHTML="<b>上期 "+d.lastDraw.date+" "+(d.lastDraw.weekday||"")+" 期數"+d.lastDraw.period+"</b><br><span class='gold' style='font-size:18px'>"+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+"</span><br>頭獎 "+(d.lastDraw.jackpotWinners===0?"無人中":d.lastDraw.jackpotWinners+"注中 $"+(d.lastDraw.jackpotAmount||""))+" | 二獎 "+(d.lastDraw.second||"7.5注中 $1,063,250")+" | 三獎 "+(d.lastDraw.third||"343.5注中 $61,900");
   var topNext=document.getElementById('topNext'); if(topNext) topNext.innerHTML="<b>下期 "+d.nextDraw.date+" "+(d.nextDraw.weekday||"")+" 21:30 截止21:15 估計頭獎 $"+d.nextDraw.jackpot+" 期數"+d.nextDraw.period+" 多寶 $"+(d.nextDraw.snowball||"0")+"</b>"+(d.nextDraw.date==='2026-11-24'?"<br><span style='font-size:11px;color:#FFD700'>⚠️ 原定11月21日星期六攪珠取消，改為11月24日幸運二金多寶</span>":"");
   // 關鍵修復: 同時更新上上期, 唔再留喺舊硬編碼
   var prevEl=document.querySelector('div[style*="font-size:12px"]');
@@ -333,5 +308,4 @@ function applySync(d, srcName){
 }
 load(); sync(); renderDiary(); setInterval(sync, 5*60*1000); // 每5分鐘自動再抓一次
 currentPicks=randPicks(); render();
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-</body></html>
+</script></body></html>
