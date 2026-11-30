@@ -1,7 +1,35 @@
 {
-  "source": "keep-old (今次抓唔到, 保留上次成功)",
-  "lastUpdate": "2026-11-30T05:38:29.945Z",
+  "source": "V10 已驗證 2026-11-28",
+  "lastUpdate": "2026-11-30T11:08:00.000Z",
   "lastDraw": {
+    "date": "2026-11-28",
+    "weekday": "星期六",
+    "period": "26/125",
+    "numbers": [
+      17,
+      18,
+      22,
+      23,
+      35,
+      40
+    ],
+    "extra": 13,
+    "jackpotWinners": 1,
+    "jackpotAmount": "99,453,020",
+    "second": "7.5注中 $1,063,250",
+    "third": "343.5注中 $61,900"
+  },
+  "nextDraw": {
+    "date": "2026-12-01",
+    "weekday": "星期二",
+    "time": "21:30",
+    "cutoff": "21:15",
+    "jackpot": "8,000,000",
+    "jackpotNote": "11/28頭獎已派, 回復$8M",
+    "snowball": "0",
+    "period": "26/126"
+  },
+  "previousDraw": {
     "date": "2026-11-24",
     "weekday": "星期二",
     "period": "26/124",
@@ -15,34 +43,7 @@
     ],
     "extra": 36,
     "jackpotWinners": 0,
-    "second": "6注中 ,140,540",
-    "third": "190注中 6,040"
-  },
-  "nextDraw": {
-    "date": "2026-11-28",
-    "weekday": "星期六",
-    "time": "21:30",
-    "cutoff": "21:15",
-    "jackpot": "102,000,000",
-    "jackpotNote": "11/26唔開, 改星期六",
-    "snowball": "75,529,811",
-    "period": "26/125"
-  },
-  "previousDraw": {
-    "date": "2026-11-19",
-    "weekday": "星期四",
-    "period": "26/123",
-    "numbers": [
-      12,
-      18,
-      32,
-      45,
-      47,
-      49
-    ],
-    "extra": 41,
-    "jackpotWinners": 0,
-    "second": "1注中 ,181,540",
-    "third": "75注中 7,560"
+    "second": "6注中 $1,140,540",
+    "third": "190注中 $96,040"
   }
 }
