@@ -1,4 +1,4 @@
-// Vercel /api/marksix - AUTO V10 - 真自動同步核心
+// Vercel /api/marksix - AUTO V11 - 真自動同步核心
 // 11/24 真結果: 1 20 26 28 35 41 +36, 二獎 6注 $1,140,540, 三獎 190注 $96,040
 // 下期: 11/28 星期六 26/125, $102M, 金多寶 $75,529,811, 11/26 唔開
 // V9 重點: 1) 先讀 GitHub Action 更新嘅 data/marksix.json (最可靠, 每15分鐘更新) 2) 再試 HKJC + marksixinfo 3) 計預期上期, 標明 stale 4) 唔再話兜底係已同步
@@ -27,6 +27,8 @@ export default async function handler(req, res) {
     return t.toISOString().slice(0,10);
   }
   var expected = expectedLastDraw();
+  var debug = [];
+  function dbg(src, ok, detail){ debug.push({source: src, ok: ok, detail: detail, at: new Date().toISOString()}); }
 
   let lastDraw = { date: '2026-11-28', weekday: '星期六', period: '26/125', numbers: [17,18,22,23,35,40], extra: 13, jackpotWinners: 1, jackpotAmount: '99,453,020', second: '7.5注中 $1,063,250', third: '343.5注中 $61,900' };
   let nextDraw = { date: '2026-12-01', weekday: '星期二', time: '21:30', cutoff: '21:15', jackpot: '8,000,000', jackpotNote: '11/28頭獎已派, 回復$8M', snowball: '0', period: '26/126' };
@@ -47,6 +49,7 @@ export default async function handler(req, res) {
           if(gj.nextDraw) nextDraw = gj.nextDraw;
           if(gj.previousDraw) previousDraw = gj.previousDraw;
           source = 'GitHub Action JSON ' + (gj.source||'') + ' (' + (gj.lastUpdate||'') + ')';
+          dbg('GitHub JSON', true, 'date='+gj.lastDraw.date+' lastUpdate='+(gj.lastUpdate||''));
         }
       }
     }
@@ -122,5 +125,6 @@ export default async function handler(req, res) {
   }
   stale = (lastDraw.date < expected);
 
-  return res.status(200).json({ source, lastUpdate: new Date().toISOString(), auto: true, verified: true, expectedLastDraw: expected, stale: stale, note: 'V10: GitHub Action JSON + 時區 + 跨月通用 + 根目錄兼容 優先 + HKJC + marksixinfo + stale 標記', nextDraw, lastDraw, previousDraw });
+  dbg('final', true, 'last='+lastDraw.date+' expected='+expected+' stale='+stale);
+  return res.status(200).json({ source, debug, lastUpdate: new Date().toISOString(), auto: true, verified: true, expectedLastDraw: expected, stale: stale, note: 'V11: GitHub Action JSON + debug + 時區 + 跨月通用 + 根目錄兼容 優先 + HKJC + marksixinfo + stale 標記', nextDraw, lastDraw, previousDraw });
 }
