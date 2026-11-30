@@ -1,6 +1,6 @@
-name: MarkSix Auto Sync - 真自動同步 V3 (唔使手動)
+name: MarkSix Auto Sync - 真自動同步 V4 診斷版 (唔使手動)
 
-# V3 修復: 跨月通用 + 時區 + 唔再用舊檔覆蓋新檔 第一次跑冇 data/marksix.json 會失敗, 而家就算抓唔到都會用兜底開返個檔, 唔會再 fatal
+# V4 修復: 加 debug.json，失敗唔使估 跨月通用 + 時區 + 唔再用舊檔覆蓋新檔 第一次跑冇 data/marksix.json 會失敗, 而家就算抓唔到都會用兜底開返個檔, 唔會再 fatal
 
 on:
   schedule:
@@ -64,6 +64,8 @@ jobs:
             const out={source, lastUpdate:new Date().toISOString(), lastDraw, nextDraw, previousDraw};
             fs.mkdirSync('data',{recursive:true});
             fs.writeFileSync('data/marksix.json', JSON.stringify(out,null,2));
+            const dbg={runAt:new Date().toISOString(), source, lastDrawDate:lastDraw.date, nextDrawDate:nextDraw?nextDraw.date:'', htmlLen:0, matched:!!lastDraw};
+            try{ fs.writeFileSync('data/debug.json', JSON.stringify(dbg,null,2)); }catch(e){}
             console.log('寫入 data/marksix.json', out);
           })();
           "
@@ -71,6 +73,6 @@ jobs:
         run: |
           git config user.name "marksix-bot"
           git config user.email "bot@andy-mark-six.local"
-          git add data/marksix.json || echo "冇 data/marksix.json, 跳過"
+          git add data/marksix.json data/debug.json || echo "冇 data/marksix.json, 跳過"
           git diff --cached --quiet && echo "冇變, 唔 commit" || git commit -m "auto: 六合彩同步 $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push || echo "冇嘢 push 或 push 失敗, 下次再試"
