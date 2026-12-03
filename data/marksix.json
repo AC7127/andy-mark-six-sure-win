@@ -8,6 +8,7 @@
     "numbers": [1, 2, 3, 6, 10, 17],
     "extra": 46,
     "jackpotWinners": 3,
+    "jackpotAmount": "3,098,390",
     "second": "3.5注中 $46,660",
     "third": "469.5注中 $19,200"
   },
