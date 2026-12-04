@@ -1,11 +1,18 @@
 {
-  "source": "手動已驗證 2026-12-03 (Action 12月盲點待修 - 第2次)",
-  "lastUpdate": "2026-12-03T23:15:00.000Z",
+  "source": "keep-old (今次抓唔到, 保留上次成功)",
+  "lastUpdate": "2026-12-04T08:15:47.645Z",
   "lastDraw": {
     "date": "2026-12-03",
     "weekday": "星期四",
     "period": "26/127",
-    "numbers": [1, 2, 3, 6, 10, 17],
+    "numbers": [
+      1,
+      2,
+      3,
+      6,
+      10,
+      17
+    ],
     "extra": 46,
     "jackpotWinners": 3,
     "jackpotAmount": "3,098,390",
@@ -26,7 +33,14 @@
     "date": "2026-12-01",
     "weekday": "星期二",
     "period": "26/126",
-    "numbers": [9, 25, 33, 38, 42, 49],
+    "numbers": [
+      9,
+      25,
+      33,
+      38,
+      42,
+      49
+    ],
     "extra": 11,
     "jackpotWinners": 0,
     "second": "0.5注中 $1,610,450",
