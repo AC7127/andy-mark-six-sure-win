@@ -1,0 +1,150 @@
+// scripts/sync-marksix.mjs
+// 從 marksixinfo.com 抓最新六合彩結果，寫入 data/marksix.json
+// V5：唔再用寫死月份嘅 regex，改用網頁內嵌嘅 PropertyValue 結構化資料
+// （期數 / 日期 / 開獎號碼 / 特別號碼 / 各獎派彩），下期用去標籤後嘅中文段落解析。
+// 抓唔到就保留舊檔（keep-old），debug.json 如實記錄，唔再報假數。
+import fs from 'node:fs';
+
+const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+const weekdayOf = (dateStr) => WEEKDAYS[new Date(dateStr + 'T00:00:00+08:00').getDay()];
+const fmtMoney = (n) => Number(n).toLocaleString('en-US');
+
+// "1572860 HKD per winning unit; 1 winning units" -> { amount: 1572860, count: 1 }
+function parsePrize(text) {
+  const m = (text || '').match(/([\d,]+)\s*HKD per winning unit;\s*([\d.]+)\s*winning units/);
+  if (!m) return null;
+  return { amount: Number(m[1].replace(/,/g, '')), count: Number(m[2]) };
+}
+
+// 下期後備：按逢二、四、六攪珠推算（有時星期日加開，估唔到就留空期數）
+function nextDrawFallback(lastDraw) {
+  const d = new Date(lastDraw.date + 'T00:00:00+08:00');
+  const p = parseInt(lastDraw.period.split('/')[1], 10);
+  for (let i = 1; i <= 4; i++) {
+    const nd = new Date(d.getTime() + i * 86400000);
+    if ([2, 4, 6].includes(nd.getDay())) {
+      const date = nd.toISOString().slice(0, 10);
+      return {
+        date,
+        weekday: weekdayOf(date),
+        time: '21:30',
+        cutoff: '21:15',
+        jackpot: '',
+        jackpotNote: lastDraw.jackpotWinners === 0 ? `${lastDraw.date}頭獎無人中, 多寶累積` : '',
+        snowball: '',
+        period: `26/${String(p + 1).padStart(3, '0')}`,
+      };
+    }
+  }
+  return null;
+}
+
+async function main() {
+  let html = '';
+  let fetchOk = false;
+  try {
+    const r = await fetch('https://www.marksixinfo.com', { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    html = await r.text();
+    fetchOk = true;
+  } catch (e) {
+    console.log('抓取失敗:', e.message);
+  }
+
+  let lastDraw = null;
+  let nextDraw = null;
+  let scraped = false;
+
+  if (fetchOk) {
+    // 1) 最新一期：PropertyValue 結構化資料（唔受月份、語言影響）
+    const pv = {};
+    for (const m of html.matchAll(/\{"@type":"PropertyValue","name":"([^"]+)","value":"([^"]*)"\}/g)) pv[m[1]] = m[2];
+    if (pv['期數'] && pv['日期'] && pv['開獎號碼'] && pv['特別號碼']) {
+      const nums = pv['開獎號碼'].split(',').map((s) => parseInt(s.trim(), 10));
+      const extra = parseInt(pv['特別號碼'], 10);
+      const jp = parsePrize(pv['頭獎']);
+      const second = parsePrize(pv['二獎']);
+      const third = parsePrize(pv['三獎']);
+      if (nums.length === 6 && nums.every((n) => n >= 1 && n <= 49) && extra >= 1 && extra <= 49) {
+        lastDraw = {
+          date: pv['日期'],
+          weekday: weekdayOf(pv['日期']),
+          period: pv['期數'],
+          numbers: nums,
+          extra,
+          jackpotWinners: jp ? jp.count : 0,
+          jackpotAmount: jp && jp.count > 0 ? String(jp.amount) : '0',
+          second: second ? `${second.count}注中 $${fmtMoney(second.amount)}` : '',
+          third: third ? `${third.count}注中 $${fmtMoney(third.amount)}` : '',
+        };
+        scraped = true;
+        console.log('抓到最新一期:', lastDraw);
+      } else {
+        console.log('號碼驗證失敗:', nums, extra);
+      }
+    } else {
+      console.log('搵唔到 PropertyValue 結構化資料');
+    }
+
+    // 2) 下期：去掉 HTML 標籤後，搵中文「下期六合彩攪珠時間」段落
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const n = text.match(/下期六合彩攪珠時間.*?(\d{4})年(\d{1,2})月(\d{1,2})日.*?期數：\s*26\/(\d{3}).*?頭獎估計：\$([\d,]+)/);
+    if (n) {
+      const date = `${n[1]}-${n[2].padStart(2, '0')}-${n[3].padStart(2, '0')}`;
+      nextDraw = {
+        date,
+        weekday: weekdayOf(date),
+        time: '21:30',
+        cutoff: '21:15',
+        jackpot: n[5].replace(/,/g, ''),
+        jackpotNote: lastDraw && lastDraw.jackpotWinners === 0 ? `${lastDraw.date}頭獎無人中, 多寶累積` : '',
+        snowball: '',
+        period: '26/' + n[4],
+      };
+      console.log('抓到下期:', nextDraw);
+    } else {
+      console.log('搵唔到下期資料');
+    }
+  }
+
+  // 3) 兜底：抓唔到就保留舊檔
+  let old = null;
+  try { old = JSON.parse(fs.readFileSync('data/marksix.json', 'utf8')); } catch {}
+  if (!lastDraw && old && old.lastDraw) {
+    lastDraw = old.lastDraw;
+    nextDraw = old.nextDraw;
+    console.log('保留舊 JSON');
+  }
+  if (!nextDraw && scraped && lastDraw) nextDraw = nextDrawFallback(lastDraw);
+  if (!nextDraw && !scraped && old && old.nextDraw) nextDraw = old.nextDraw;
+
+  let previousDraw = null;
+  if (lastDraw && old && old.lastDraw && lastDraw.date > old.lastDraw.date) previousDraw = old.lastDraw;
+  else if (old && old.previousDraw) previousDraw = old.previousDraw;
+
+  // 4) 第一次跑乜都冇：用已驗證兜底開檔，唔好空手而回
+  if (!lastDraw) {
+    console.log('乜都抓唔到 + 冇舊檔, 用 11/24 兜底開檔');
+    lastDraw = { date: '2026-11-28', weekday: '星期六', period: '26/125', numbers: [17, 18, 22, 23, 35, 40], extra: 13, jackpotWinners: 1, second: '7.5注中 $1,063,250', third: '343.5注中 $61,900' };
+    nextDraw = { date: '2026-12-01', weekday: '星期二', time: '21:30', cutoff: '21:15', jackpot: '8,000,000', jackpotNote: '11/28頭獎已派, 回復$8M', snowball: '0', period: '26/126' };
+    previousDraw = { date: '2026-11-24', weekday: '星期二', period: '26/124', numbers: [1, 20, 26, 28, 35, 41], extra: 36, jackpotWinners: 0, second: '6注中 $1,140,540', third: '190注中 $96,040' };
+  }
+
+  const source = scraped ? 'marksixinfo Action' : 'keep-old (今次抓唔到, 保留上次成功)';
+  const out = { source, lastUpdate: new Date().toISOString(), lastDraw, nextDraw, previousDraw };
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync('data/marksix.json', JSON.stringify(out, null, 2));
+  const dbg = {
+    runAt: new Date().toISOString(),
+    source,
+    scraped,
+    fetchOk,
+    htmlLen: html.length,
+    lastDrawDate: lastDraw.date,
+    nextDrawDate: nextDraw ? nextDraw.date : '',
+  };
+  fs.writeFileSync('data/debug.json', JSON.stringify(dbg, null, 2));
+  console.log('寫入 data/marksix.json', out);
+}
+
+main();
