@@ -1,8 +1,9 @@
 {
-  "runAt": "2026-12-15T09:20:33.201Z",
-  "source": "keep-old (今次抓唔到, 保留上次成功)",
-  "lastDrawDate": "2026-12-08",
-  "nextDrawDate": "2026-12-10",
-  "htmlLen": 0,
-  "matched": true
+  "runAt": "2026-12-15T13:01:09.729Z",
+  "source": "marksixinfo Action",
+  "scraped": true,
+  "fetchOk": true,
+  "htmlLen": 133767,
+  "lastDrawDate": "2026-12-12",
+  "nextDrawDate": "2026-12-15"
 }
