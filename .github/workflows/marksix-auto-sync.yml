@@ -1,6 +1,8 @@
-name: MarkSix Auto Sync - 真自動同步 V4 診斷版 (唔使手動)
+name: MarkSix Auto Sync - 真自動同步 V5 (結構化資料版)
 
-# V4 修復: 加 debug.json，失敗唔使估 跨月通用 + 時區 + 唔再用舊檔覆蓋新檔 第一次跑冇 data/marksix.json 會失敗, 而家就算抓唔到都會用兜底開返個檔, 唔會再 fatal
+# V5 修復：唔再用寫死 2026-11 嘅 regex，改用網頁內嵌 PropertyValue 結構化資料
+# + 下期用去標籤後嘅中文段落解析；debug.json 如實記錄 htmlLen / scraped
+# 抓唔到照舊 keep-old，唔會 fatal
 
 on:
   schedule:
@@ -20,55 +22,7 @@ jobs:
         with:
           node-version: '20'
       - name: 抓最新六合彩
-        run: |
-          node -e "
-          const fs = require('fs');
-          (async()=>{
-            let lastDraw=null, nextDraw=null, previousDraw=null, source='fallback';
-            try{
-              const r = await fetch('https://www.marksixinfo.com', {headers:{'User-Agent':'Mozilla/5.0'}});
-              const html = await r.text();
-              const m = html.match(/26\/(\d{3})[\s\S]{0,600}2026-11-(\d{2})[\s\S]{0,1000}?(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[,\s<br>\/]+(\d{1,2})[^\d]{0,15}\+[^\d]{0,15}(\d{1,2})/);
-              if(m){
-                const nums=[6,7,8,9,10,11].map(i=>parseInt(m[i])); const ex=parseInt(m[12]);
-                if(nums.every(n=>n>=1&&n<=49)&&ex>=1&&ex<=49){
-                  let second='', third='';
-                  const secM=html.match(/Second Prize[^$]*\\$([\d,]+)\s*\/\s*([\d.]+)/);
-                  if(secM) second=secM[2]+'注中 $'+secM[1];
-                  const thirdM=html.match(/Third Prize[^$]*\\$([\d,]+)\s*\/\s*([\d.]+)/);
-                  if(thirdM) third=thirdM[2]+'注中 $'+thirdM[1];
-                  lastDraw={date:m[3]+'-'+m[4]+'-'+m[5], weekday:'', period:m[1]+'/'+m[2], numbers:nums, extra:ex, jackpotWinners:0, second:second, third:third};
-                  source='marksixinfo Action';
-                  console.log('抓到 marksixinfo:', lastDraw);
-                }
-              }
-              const nextM = html.match(/Next Draw[\s\S]{0,800}2026-11-(\d{2})[\s\S]{0,500}26\/(\d{3})/i);
-              if(nextM){ nextDraw={date:'2026-11-'+nextM[1], weekday:'', time:'21:30', cutoff:'21:15', jackpot:'102,000,000', snowball:'75,529,811', period:'26/'+nextM[2]}; }
-            }catch(e){ console.log('marksixinfo 失敗', e.message); }
-            let old=null;
-            try{ old=JSON.parse(fs.readFileSync('data/marksix.json','utf8')); }catch(e){ try{ old=JSON.parse(fs.readFileSync('marksix.json','utf8')); console.log('用根目錄 marksix.json 做舊數據'); }catch(e2){} }
-            if(!lastDraw && old && old.lastDraw){ lastDraw=old.lastDraw; nextDraw=old.nextDraw; previousDraw=old.previousDraw; source='keep-old (今次抓唔到, 保留上次成功)'; console.log('保留舊 JSON'); }
-            if(lastDraw && old && old.lastDraw && lastDraw.date > old.lastDraw.date){ previousDraw=old.lastDraw; }
-            else if(old && old.previousDraw){ previousDraw=old.previousDraw; }
-            // V2關鍵: 如果乜都冇 (第一次跑 + 抓唔到), 用已驗證兜底開檔, 唔好空手而回
-            if(!lastDraw){
-              console.log('乜都抓唔到 + 冇舊檔, 用 11/24 兜底開檔');
-              lastDraw={date:'2026-11-28', weekday:'星期六', period:'26/125', numbers:[17,18,22,23,35,40], extra:13, jackpotWinners:1, second:'7.5注中 $1,063,250', third:'343.5注中 $61,900'};
-              nextDraw={date:'2026-12-01', weekday:'星期二', time:'21:30', cutoff:'21:15', jackpot:'8,000,000', jackpotNote:'11/28頭獎已派, 回復$8M', snowball:'0', period:'26/126'};
-              previousDraw={date:'2026-11-24', weekday:'星期二', period:'26/124', numbers:[1,20,26,28,35,41], extra:36, jackpotWinners:0, second:'6注中 $1,140,540', third:'190注中 $96,040'};
-              source='fallback 11/24 (第一次跑, 之後會自動更新)';
-            }
-            if(lastDraw && lastDraw.date==='2026-11-28' && (!nextDraw || nextDraw.date!=='2026-12-01')){
-              nextDraw={date:'2026-12-01', weekday:'星期二', time:'21:30', cutoff:'21:15', jackpot:'8,000,000', jackpotNote:'11/28頭獎已派, 回復$8M', snowball:'0', period:'26/126'};
-            }
-            const out={source, lastUpdate:new Date().toISOString(), lastDraw, nextDraw, previousDraw};
-            fs.mkdirSync('data',{recursive:true});
-            fs.writeFileSync('data/marksix.json', JSON.stringify(out,null,2));
-            const dbg={runAt:new Date().toISOString(), source, lastDrawDate:lastDraw.date, nextDrawDate:nextDraw?nextDraw.date:'', htmlLen:0, matched:!!lastDraw};
-            try{ fs.writeFileSync('data/debug.json', JSON.stringify(dbg,null,2)); }catch(e){}
-            console.log('寫入 data/marksix.json', out);
-          })();
-          "
+        run: node scripts/sync-marksix.mjs
       - name: 有變先 Commit (有變就唔好亂 commit)
         run: |
           git config user.name "marksix-bot"
@@ -76,3 +30,4 @@ jobs:
           git add data/marksix.json data/debug.json || echo "冇 data/marksix.json, 跳過"
           git diff --cached --quiet && echo "冇變, 唔 commit" || git commit -m "auto: 六合彩同步 $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push || echo "冇嘢 push 或 push 失敗, 下次再試"
+
