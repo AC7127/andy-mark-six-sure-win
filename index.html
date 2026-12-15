@@ -66,7 +66,7 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 
 <div id="panel4" style="display:none">
 <div class="card"><h3>📓 日記 / 對獎</h3>
-<p>最新上期: <b class="gold">20 24 33 37 42 46 +13</b></p>
+<p id="diaryLatest">最新上期: <b class="gold">20 24 33 37 42 46 +13</b></p>
 <input id="myNums" placeholder="輸入6個號碼 空格分開 例如 11 14 17 21 22 29">
 <input id="myExtra" placeholder="特別號 例如 19" style="margin-top:8px">
 <button class="btn" onclick="checkWin()">對獎</button><div id="winRes"></div>
@@ -130,10 +130,10 @@ function checkWin(){
   var extra=parseInt(document.getElementById('myExtra').value)||0;
   var win=window.__LAST_WIN__||[20,24,33,37,42,46]; var hit=nums.filter(function(n){return win.includes(n);}).length;
   var prize = hit===6 ? '頭獎' : hit===5 ? '三獎' : hit===4 ? '四獎' : hit===3 ? '七獎' : '未中';
-  document.getElementById('winRes').innerHTML="<p>中咗 "+hit+" 個正選 "+(extra===(window.__LAST_EXTRA__||13)?" + 特別號":"")+" 派彩: "+prize+"<br>上期: 20 24 33 37 42 46 +13</p>";
+  document.getElementById('winRes').innerHTML="<p>中咗 "+hit+" 個正選 "+(extra===(window.__LAST_EXTRA__||13)?" + 特別號":"")+" 派彩: "+prize+"<br>上期 ("+((window.__SYNC_DATA__&&window.__SYNC_DATA__.lastDraw)?window.__SYNC_DATA__.lastDraw.period:"")+"): "+win.join(" ")+" +"+(window.__LAST_EXTRA__||"")+"</p>";
   try{
     var diary = JSON.parse(localStorage.getItem('diary')||'[]');
-    diary.push({date:new Date().toISOString().slice(0,10), period:'26/118', nums:nums.join(' '), extra:extra, hit:hit, prize:prize});
+    diary.push({date:new Date().toISOString().slice(0,10), period:(window.__SYNC_DATA__&&window.__SYNC_DATA__.lastDraw?window.__SYNC_DATA__.lastDraw.period:''), nums:nums.join(' '), extra:extra, hit:hit, prize:prize});
     localStorage.setItem('diary', JSON.stringify(diary));
     renderDiary();
   }catch(e){}
@@ -317,14 +317,7 @@ function applySync(d, srcName){
     for(var i=0;i<allDivs.length;i++){ if(allDivs[i].textContent.indexOf('上上期')!==-1){ allDivs[i].innerHTML="上上期 "+d.previousDraw.date+" "+(d.previousDraw.weekday||"")+" "+d.previousDraw.numbers.join(" ")+" +"+d.previousDraw.extra+" 頭獎"+(d.previousDraw.jackpotWinners===0?"無人中":""+d.previousDraw.jackpotWinners+"注中"); break; } }
   }
   window.__LAST_WIN__=d.lastDraw.numbers; window.__LAST_EXTRA__=d.lastDraw.extra;
-}
-function applySync(d, srcName){
-  var _stale = (typeof isStale==='function' && isStale(d));
-  document.getElementById('syncStatus').textContent=(_stale?"⚠️ 過期 - ":"✅ 已同步 - ")+"上期 "+d.lastDraw.date+" "+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+" 下期 "+d.nextDraw.date+" $"+d.nextDraw.jackpot+(_stale?" (預期上期 "+calcExpectedLastDraw()+" , 會自動重試)":"");
-  var detail=document.getElementById('syncDetail'); if(detail) detail.textContent="同步來源："+srcName+" | 上次同步："+new Date(d.lastUpdate||Date.now()).toLocaleString()+" | 自動：每5分鐘";
-  var topLast=document.getElementById('topLast'); if(topLast) topLast.innerHTML="<b>上期 "+d.lastDraw.date+" "+(d.lastDraw.weekday||"")+" 期數"+d.lastDraw.period+"</b><br><span class='gold' style='font-size:18px'>"+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+"</span><br>頭獎 "+(d.lastDraw.jackpotWinners===0?"無人中":d.lastDraw.jackpotWinners+"注中 $"+(d.lastDraw.jackpotAmount||""))+" | 二獎 "+(d.lastDraw.second||"")+" | 三獎 "+(d.lastDraw.third||"");
-  var topNext=document.getElementById('topNext'); if(topNext) topNext.innerHTML="<b>下期 "+d.nextDraw.date+" "+(d.nextDraw.weekday||"")+" 21:30 截止21:15 估計頭獎 $"+d.nextDraw.jackpot+" 期數"+d.nextDraw.period+" 多寶 $"+(d.nextDraw.snowball||"0")+"</b>";
-  window.__LAST_WIN__=d.lastDraw.numbers; window.__LAST_EXTRA__=d.lastDraw.extra;
+  var diaryEl=document.getElementById('diaryLatest'); if(diaryEl) diaryEl.innerHTML="最新上期 ("+d.lastDraw.period+" "+d.lastDraw.date+"): <b class=\"gold\">"+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+"</b>";
 }
 load(); sync(); renderDiary(); setInterval(sync, 5*60*1000); // 每5分鐘自動再抓一次
 currentPicks=randPicks(); render();

@@ -6,7 +6,13 @@
 import fs from 'node:fs';
 
 const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-const weekdayOf = (dateStr) => WEEKDAYS[new Date(dateStr + 'T00:00:00+08:00').getDay()];
+// 注意：唔可以用 new Date(date + 'T00:00:00+08:00').getDay()，getDay() 係跟執行環境本地時區，
+// GitHub Actions runner 係 UTC，香港午夜 00:00 即係 UTC 前一日 16:00，星期幾會早一日。
+// 改用 Date.UTC + getUTCDay()，與時區無關。
+const weekdayOf = (dateStr) => {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+};
 const fmtMoney = (n) => Number(n).toLocaleString('en-US');
 
 // "1572860 HKD per winning unit; 1 winning units" -> { amount: 1572860, count: 1 }
