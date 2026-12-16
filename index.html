@@ -112,7 +112,7 @@ function buildText(){
   // 2026-11-24 轉做 11月24日
   var nd = nextDate.slice(5).replace("-","月")+"日";
   var ld = lastDate.slice(5).replace("-","月")+"日";
-  var txt="🏆【六合彩 V36 TRUE AUTO 完整版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+nextJackpot+" 金多寶 $"+nextSnow+"\n";
+  var txt="🏆【六合彩 V36 TRUE AUTO 完整版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+fmtMoney(nextJackpot)+" 金多寶 $"+fmtMoney(nextSnow)+"\n";
   txt+="━━━━━━━━━━━━\n";
   currentPicks.forEach(function(p,i){txt+=(i+1)+" "+p.n.join(" ")+" +"+p.e+"\n";});
   txt+="━━━━━━━━━━━━\n🔗 https://andy-mark-six-sure-win-true.vercel.app/\n🕐 "+new Date().toLocaleString(); return txt;}
@@ -306,13 +306,15 @@ window.__SYNC_DATA__=null;
 // 用 Date.UTC + getUTCDay()，同 server 版一樣，與瀏覽器時區無關
 var __WEEKDAYS=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 function weekdayOfUTC(dateStr){ try{ var p=dateStr.split('-').map(Number); return __WEEKDAYS[new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()]; }catch(e){ return ''; } }
+// 金額加千分位：JSON 存嘅係無逗號嘅 "19000000"，畫面顯示做 $19,000,000；本身已有逗號嘅都照樣處理
+function fmtMoney(v){ if(v===null||v===undefined||v==='') return '0'; var n=Number(String(v).replace(/,/g,'')); return isNaN(n)?String(v):n.toLocaleString('en-US'); }
 function applySync(d, srcName){
   window.__SYNC_DATA__=d;
   var _stale = (typeof isStale==='function' && isStale(d));
-  document.getElementById('syncStatus').textContent=(_stale?"⚠️ 過期 - ":"✅ 已同步 - ")+"上期 "+d.lastDraw.date+" "+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+" 下期 "+d.nextDraw.date+" $"+d.nextDraw.jackpot+(_stale?" (預期上期 "+calcExpectedLastDraw()+" , 會自動重試)":"");
+  document.getElementById('syncStatus').textContent=(_stale?"⚠️ 過期 - ":"✅ 已同步 - ")+"上期 "+d.lastDraw.date+" "+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+" 下期 "+d.nextDraw.date+" $"+fmtMoney(d.nextDraw.jackpot)+(_stale?" (預期上期 "+calcExpectedLastDraw()+" , 會自動重試)":"");
   var detail=document.getElementById('syncDetail'); if(detail) detail.textContent="同步來源："+srcName+" | 上次同步："+new Date(d.lastUpdate||Date.now()).toLocaleString()+" | 自動：每5分鐘";
   var topLast=document.getElementById('topLast'); if(topLast) topLast.innerHTML="<b>上期 "+d.lastDraw.date+" "+weekdayOfUTC(d.lastDraw.date)+" 期數"+d.lastDraw.period+"</b><br><span class='gold' style='font-size:18px'>"+d.lastDraw.numbers.join(" ")+" +"+d.lastDraw.extra+"</span><br>頭獎 "+(d.lastDraw.jackpotWinners===0?"無人中":d.lastDraw.jackpotWinners+"注中 $"+(d.lastDraw.jackpotAmount||""))+" | 二獎 "+(d.lastDraw.second||"7.5注中 $1,063,250")+" | 三獎 "+(d.lastDraw.third||"343.5注中 $61,900");
-  var topNext=document.getElementById('topNext'); if(topNext) topNext.innerHTML="<b>下期 "+d.nextDraw.date+" "+weekdayOfUTC(d.nextDraw.date)+" 21:30 截止21:15 估計頭獎 $"+d.nextDraw.jackpot+" 期數"+d.nextDraw.period+" 多寶 $"+(d.nextDraw.snowball||"0")+"</b>"+(d.nextDraw.date==='2026-11-24'?"<br><span style='font-size:11px;color:#FFD700'>⚠️ 原定11月21日星期六攪珠取消，改為11月24日幸運二金多寶</span>":"");
+  var topNext=document.getElementById('topNext'); if(topNext) topNext.innerHTML="<b>下期 "+d.nextDraw.date+" "+weekdayOfUTC(d.nextDraw.date)+" 21:30 截止21:15 估計頭獎 $"+fmtMoney(d.nextDraw.jackpot)+" 期數"+d.nextDraw.period+" 多寶 $"+fmtMoney(d.nextDraw.snowball||"0")+"</b>"+(d.nextDraw.date==='2026-11-24'?"<br><span style='font-size:11px;color:#FFD700'>⚠️ 原定11月21日星期六攪珠取消，改為11月24日幸運二金多寶</span>":"");
   // 上上期只更新佢自己嗰行（id="topPrev"），唔好再用文字搜尋全頁 div：
   // 之前嗰版用 textContent 搵「上上期」，第一個命中嘅係成個上半部卡片，成個卡片被洗走得返上上期一行
   var topPrev=document.getElementById('topPrev');
