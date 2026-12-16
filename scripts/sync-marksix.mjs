@@ -128,6 +128,12 @@ async function main() {
   if (lastDraw && old && old.lastDraw && lastDraw.date > old.lastDraw.date) previousDraw = old.lastDraw;
   else if (old && old.previousDraw) previousDraw = old.previousDraw;
 
+  // 星期幾一律由日期重新計，唔信舊 JSON 存落嚟嗰個：26/131 喺舊 JSON 存錯做星期五，
+  // 沿用落去會令上上期嗰行永遠錯一日（12-12 應該係星期六）
+  if (lastDraw) lastDraw.weekday = weekdayOf(lastDraw.date);
+  if (nextDraw) nextDraw.weekday = weekdayOf(nextDraw.date);
+  if (previousDraw) previousDraw.weekday = weekdayOf(previousDraw.date);
+
   // 4) 第一次跑乜都冇：用已驗證兜底開檔，唔好空手而回
   if (!lastDraw) {
     console.log('乜都抓唔到 + 冇舊檔, 用 11/24 兜底開檔');
