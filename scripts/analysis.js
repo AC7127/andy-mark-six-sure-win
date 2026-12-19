@@ -322,6 +322,97 @@
     return { trials: trials, counts: counts, rates: rates, theory: theory };
   }
 
+  // ---- 資金分配：單式每注 $10；複式 7 碼 $70（7 注）、8 碼 $280（28 注）、9 碼 $840、10 碼 $2,100 ----
+  // 規則（寫明，唔係最優解，分配唔會改變中獎機率）：六成預算買單式分散覆蓋，
+  // 四成買複式 7 碼；餘額再補單式；剩低唔夠 $10 嘅留返下期。
+  function fundPlan(budget) {
+    budget = Math.floor(Number(budget) || 0);
+    if (budget < 10) return { ok: false, budget: budget, message: '最少 $10 先買到一注單式。' };
+    var single = Math.floor(budget * 0.6 / 10);
+    var multi7 = Math.floor(budget * 0.4 / 70);
+    var spent = single * 10 + multi7 * 70;
+    var extra = Math.floor((budget - spent) / 10);
+    single += extra;
+    spent += extra * 10;
+    return {
+      ok: true, budget: budget,
+      single: single, singleCost: single * 10,
+      multi7: multi7, multi7Cost: multi7 * 70,
+      combos: single + multi7 * 7, // 複式 7 碼每組 = 7 注
+      spent: spent, leftover: budget - spent,
+    };
+  }
+
+  // ---- 分獎風險（啟發式，唔係預測）：估計呢注如果中獎，有幾大機會撞號要同人分獎 ----
+  // 常見嘅「多人揀」組合：生日號（1-31）、幸運 7/8、連號、等差直線、同行同列、
+  // 全奇全偶、照抄舊獎號、熱門號偏多。分數 0-100，越高代表越多人可能揀同一注。
+  function splitRisk(pick, draws) {
+    var nums = pick.slice().sort(function (a, b) { return a - b; });
+    var score = 0;
+    var reasons = [];
+    var i, j, k;
+    // 生日號碼 1-31
+    var bday = nums.filter(function (n) { return n <= 31; }).length;
+    if (bday >= 4) { score += bday * 6; reasons.push(bday + ' 個號碼 ≤31（生日號碼，好多人用生日揀號）'); }
+    // 幸運號 7 / 8
+    if (nums.indexOf(7) !== -1) { score += 6; reasons.push('包含 7（幸運號）'); }
+    if (nums.indexOf(8) !== -1) { score += 6; reasons.push('包含 8（幸運號）'); }
+    // 連號
+    var consecPairs = 0;
+    for (i = 1; i < nums.length; i++) if (nums[i] === nums[i - 1] + 1) consecPairs++;
+    if (consecPairs > 0) { score += consecPairs * 8; reasons.push('有 ' + consecPairs + ' 對連號'); }
+    // 等差：其中 4 個或以上成等差數列（直線圖案）
+    var apLen = 0;
+    for (i = 0; i < nums.length; i++) for (j = i + 1; j < nums.length; j++) {
+      var d = nums[j] - nums[i];
+      if (d === 0) continue;
+      var len = 2, next = nums[j] + d;
+      while (nums.indexOf(next) !== -1) { len++; next += d; }
+      if (len > apLen) apLen = len;
+    }
+    if (apLen >= 4) { score += 15; reasons.push('其中 ' + apLen + ' 個成等差數列（直線圖案，好多人揀）'); }
+    // 同行（每 7 個一組）/ 同列（n 除 7 餘數相同）
+    var rowCount = {}, colCount = {};
+    nums.forEach(function (n) {
+      var r = Math.floor((n - 1) / 7);
+      var c = n % 7;
+      rowCount[r] = (rowCount[r] || 0) + 1;
+      colCount[c] = (colCount[c] || 0) + 1;
+    });
+    var maxRow = 0, maxCol = 0;
+    Object.keys(rowCount).forEach(function (r) { if (rowCount[r] > maxRow) maxRow = rowCount[r]; });
+    Object.keys(colCount).forEach(function (c) { if (colCount[c] > maxCol) maxCol = colCount[c]; });
+    if (maxRow >= 4) { score += 12; reasons.push(maxRow + ' 個號碼喺同一行（彩票格直線，好多人揀）'); }
+    if (maxCol >= 4) { score += 12; reasons.push(maxCol + ' 個號碼喺同一列（彩票格直線，好多人揀）'); }
+    // 全奇 / 全偶
+    var odd = nums.filter(function (n) { return n % 2 === 1; }).length;
+    if (odd === 0 || odd === 6) { score += 10; reasons.push(odd === 6 ? '6 個全部奇數' : '6 個全部偶數'); }
+    // 照抄舊獎號：同過去任何一期完全一樣
+    if (draws) {
+      for (i = 0; i < draws.length; i++) {
+        var dn = draws[i].n.slice().sort(function (a, b) { return a - b; });
+        var same = true;
+        for (k = 0; k < 6; k++) if (dn[k] !== nums[k]) { same = false; break; }
+        if (same) { score += 25; reasons.push('同 ' + draws[i].p + ' 期開獎組合完全一樣（有人會照抄舊獎號）'); break; }
+      }
+      // 熱門程度：過去 100 期 6 個號碼總出現次數，高過平均先計
+      var f = frequency(draws, 100);
+      var freqByNum = {};
+      f.list.forEach(function (r) { freqByNum[r.n] = r.count; });
+      var sum = 0;
+      nums.forEach(function (n) { sum += freqByNum[n] || 0; });
+      var expected = 6 * f.expected;
+      if (sum > expected + 12) {
+        score += Math.min(10, Math.round(sum - expected - 12));
+        reasons.push('6 個號碼過去 100 期共出 ' + sum + ' 次，高過平均 ' + expected.toFixed(0) + ' 次（熱門號偏多）');
+      }
+    }
+    if (score > 100) score = 100;
+    var band = score < 35 ? '低' : score < 65 ? '中' : '高';
+    if (!reasons.length) reasons.push('冇明顯多人揀嘅特徵');
+    return { score: score, band: band, reasons: reasons };
+  }
+
   var api = {
     TOTAL_COMBOS: TOTAL_COMBOS,
     theoreticalHit: theoreticalHit,
@@ -336,6 +427,8 @@
     prizeFor: prizeFor,
     backtest: backtest,
     simulate: simulate,
+    fundPlan: fundPlan,
+    splitRisk: splitRisk,
     mulberry32: mulberry32,
     seedFromString: seedFromString,
   };

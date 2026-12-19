@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>六合彩 V37 真數據版</title>
+<title>六合彩 V38 真數據版</title>
 <style>
 body{background:#0a0a0a;color:#fff;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;margin:0;padding:12px}
 .gold{color:#FFD700}.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0}
@@ -14,9 +14,9 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 .badge{background:#ff2d55;color:#fff;padding:3px 8px;border-radius:999px;font-size:12px}
 .mod{border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0;background:#111}
 </style></head><body>
-<h2>🏆 六合彩 V37 <span class="gold">真數據版</span></h2>
+<h2>🏆 六合彩 V38 <span class="gold">真數據版</span></h2>
 <div class="card" style="border-color:#FFD700">
-<span class="badge">真自動同步 V37 - 分析同回測改用最近500期真數據</span><br><br>
+<span class="badge">真自動同步 V38 - 分析同回測改用最近500期真數據</span><br><br>
 <span id="topLast"><b>上期 2026-12-17 星期四 期數26/133</b><br><span class='gold' style='font-size:18px'>9 35 37 42 44 46 +43</span><br>頭獎 1注中 $20,322,060 | 二獎 0.5注中 $2,216,110 | 三獎 80.5注中 $73,410</span><br><br>
 <span id="topNext"><b>下期 2026-12-19 星期六 21:30 截止21:15 估計頭獎 $8,000,000 期數26/134 金多寶 $0</b><br><span style="font-size:11px;color:#FFD700">⚠️ 12/17 頭獎1注中 $20,322,060, 多寶已派完, 下期回復 $8M</span></span><br>
 <div id="topPrev" style="font-size:12px;color:#aaa">上上期 2026-12-15 星期二 5 12 23 26 45 46 +13 頭獎無人中</div><button class="btn2" onclick="sync()" style="width:100%;margin:6px 0">🔄 立即檢查同步 (唔使問我)</button><div id="syncDetail" style="font-size:11px;color:#888;margin:4px 0">同步來源：未檢查 | 上次同步：未檢查</div><div id="syncDebug" style="font-size:11px;color:#aaa;margin:4px 0;background:#000;border:1px solid #333;border-radius:8px;padding:8px;white-space:pre-wrap">診斷：未檢查 — 下次失敗唔使估，開呢度就知邊層斷</div><button class="btn2" onclick="copyDebug()" style="width:100%;margin:4px 0;font-size:12px">📋 複製診斷 (失敗嗰陣俾我睇)</button><div id="syncStatus" style="font-size:12px;color:#aaa;margin-top:6px">自動模式：每5分鐘重新抓 /api/marksix，唔使手動更新 ...</div>
@@ -61,9 +61,10 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 
 <div id="panel3" style="display:none">
 <div class="card"><h3>💰 資金分配 (刀仔鋸大樹)</h3>
-<p>建議：單式4注 $40 + 複式7碼 $70 = $110 最穩</p>
+<p style="font-size:13px">單式每注 $10；複式 7 碼 $70（7 注）、8 碼 $280（28 注）、9 碼 $840、10 碼 $2,100。以下分配用「六成單式、四成複式 7 碼」嘅規則計，分配唔會改變中獎機率，只係控制預算同覆蓋組合數。</p>
 <button class="btn2" onclick="applyFund(200)">$200 應用</button> <button class="btn2" onclick="applyFund(500)">$500 應用</button>
 <button class="btn2" onclick="applyFund(1000)">$1000 應用</button> <button class="btn2" onclick="applyFund(2000)">$2000 應用</button>
+<div style="display:flex;gap:6px;margin-top:8px"><input id="fundCustom" type="number" min="10" step="10" placeholder="自訂金額，例如 350" style="flex:1"><button class="btn2" style="width:auto;flex:0 0 auto" onclick="applyFundCustom()">應用</button></div>
 <div id="fundRes"></div></div>
 </div>
 
@@ -85,7 +86,7 @@ input,textarea{width:100%;background:#000;color:#fff;border:1px solid #444;borde
 <button class="btn" onclick="checkToken()">檢查Token</button>
 <button class="btn" onclick="testPush()">測試推送</button>
 <button class="btn2" onclick="clearLog()">清除日誌</button>
-<div class="log" id="log">[系統] V37 真數據版已載入</div>
+<div class="log" id="log">[系統] V38 真數據版已載入</div>
 </div>
 </div>
 
@@ -102,7 +103,7 @@ var currentPicks=[];
 var STRATEGY_LABEL={hot:'熱門',cold:'冷門 / 遺漏',balanced:'區間奇偶平衡',sum:'和值 130-175',pair:'伴侶',combined:'綜合',random:'隨機'};
 var MOD_STRATEGY={1:'hot',2:'cold',3:'balanced',4:'sum',5:'pair',6:'combined'};
 function randPicks(){var pool=[]; for(var i=1;i<=49;i++) pool.push(i); for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t;} var picks=[]; for(var k=0;k<4;k++){var six=pool.slice(k*6,k*6+6).sort(function(a,b){return a-b;}); picks.push({n:six,e:pool[24+k]});} return picks;}
-function render(){var h=''; currentPicks.forEach(function(p,idx){h+='<div class="card"><b>第'+(idx+1)+'注</b> '; p.n.forEach(function(n){h+='<span class="ball">'+n+'</span>';}); h+=' + <span class="ball ballR">'+p.e+'</span></div>';}); document.getElementById('picks').innerHTML=h; var top10=''; if(window.__HISTORY__&&window.MarksixAnalysis){top10=window.MarksixAnalysis.combinedScores(window.__HISTORY__,100).list.slice(0,10).map(function(c){return c.n;}).join(' ');} else if(currentPicks[0]){top10=currentPicks[0].n.join(' ')+' '+currentPicks[1].n.slice(0,4).join(' ');} document.getElementById('multi').innerHTML='<div class="card"><b>複式 10膽（綜合評分頭10名）</b><br>'+top10+'<br>共210注 $2100 | 7碼 $70 | 8碼 $280</div>';}
+function render(){var h=''; currentPicks.forEach(function(p,idx){h+='<div class="card"><b>第'+(idx+1)+'注</b> '; p.n.forEach(function(n){h+='<span class="ball">'+n+'</span>';}); h+=' + <span class="ball ballR">'+(p.e!==undefined?p.e:p.x)+'</span>'; if(window.__HISTORY__&&window.MarksixAnalysis){var r=window.MarksixAnalysis.splitRisk(p.n, window.__HISTORY__); var col=r.band==='低'?'#4caf50':r.band==='中'?'#FFD700':'#ff2d55'; h+='<div style="font-size:12px;color:#aaa;margin-top:6px">分獎風險：<b style="color:'+col+'">'+r.band+'（'+r.score+'/100）</b> — '+r.reasons.join('；')+'</div>';} h+='</div>';}); document.getElementById('picks').innerHTML=h; var top10=''; if(window.__HISTORY__&&window.MarksixAnalysis){top10=window.MarksixAnalysis.combinedScores(window.__HISTORY__,100).list.slice(0,10).map(function(c){return c.n;}).join(' ');} else if(currentPicks[0]){top10=currentPicks[0].n.join(' ')+' '+currentPicks[1].n.slice(0,4).join(' ');} document.getElementById('multi').innerHTML='<div class="card"><b>複式 10膽（綜合評分頭10名）</b><br>'+top10+'<br>共210注 $2100 | 7碼 $70 | 8碼 $280</div>';}
 function setText(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt;}
 function renderAnalysis(H){
   var A=window.MarksixAnalysis; if(!A||!H||!H.length) return;
@@ -148,7 +149,7 @@ function buildText(){
   // 2026-11-24 轉做 11月24日
   var nd = nextDate.slice(5).replace("-","月")+"日";
   var ld = lastDate.slice(5).replace("-","月")+"日";
-  var txt="🏆【六合彩 V37 真數據版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+fmtMoney(nextJackpot)+" 金多寶 $"+fmtMoney(nextSnow)+"\n";
+  var txt="🏆【六合彩 V38 真數據版】\n📅 上期："+ld+" "+lastNums+"\n📅 下期："+nd+" "+nextWeekday+" 21:30 期數"+nextPeriod+"\n💰 估計頭獎：$"+fmtMoney(nextJackpot)+" 金多寶 $"+fmtMoney(nextSnow)+"\n";
   txt+="━━━━━━━━━━━━\n";
   currentPicks.forEach(function(p,i){txt+=(i+1)+" "+p.n.join(" ")+" +"+p.e+"\n";});
   txt+="━━━━━━━━━━━━\n🔗 https://andy-mark-six-sure-win-true.vercel.app/\n🕐 "+new Date().toLocaleString(); return txt;}
@@ -167,7 +168,7 @@ async function gen(strategy){
         if(!currentPicks.some(function(q){return q.n.join(',')===key;})) p=cand;
       }
       if(!p) p=window.MarksixAnalysis.pickByStrategy(strategy, H, 'gen-'+Date.now()+'-'+i+'-f');
-      currentPicks.push(p);
+      currentPicks.push({n:p.n, e:p.x}); // pickByStrategy 回傳 x，呢度統一做 e，render 同 buildText 先讀到特別號
     }
     setText('genNote','策略：'+(STRATEGY_LABEL[strategy]||strategy)+'（由最近500期真數據計）');
     log('已生成4注，策略：'+(STRATEGY_LABEL[strategy]||strategy));
@@ -226,16 +227,51 @@ function simulate(){
     el.innerHTML=html;
   },30);
 }
-function applyFund(v){document.getElementById('fundRes').innerHTML="<p>已應用 $"+v+" 資金分配：單式 $40 + 複式7碼 $70 + 餘額留作下期</p>";}
+function applyFund(v){
+  var el=document.getElementById('fundRes');
+  if(!window.MarksixAnalysis){el.innerHTML='<p>分析模組未載入，計唔到分配。</p>'; return;}
+  var p=window.MarksixAnalysis.fundPlan(v);
+  if(!p.ok){el.innerHTML='<p>'+p.message+'</p>'; return;}
+  el.innerHTML='<p>預算 $'+fmtInt(p.budget)+' 分配（六成單式、四成複式 7 碼）：</p>'
+    +'<table style="width:100%;font-size:13px;border-collapse:collapse">'
+    +'<tr><td>單式</td><td>'+p.single+' 注 × $10</td><td>$'+fmtInt(p.singleCost)+'</td></tr>'
+    +'<tr><td>複式 7 碼</td><td>'+p.multi7+' 組 × $70（每組 7 注）</td><td>$'+fmtInt(p.multi7Cost)+'</td></tr>'
+    +'<tr><td>覆蓋組合總數</td><td colspan="2">'+p.combos+' 注</td></tr>'
+    +'<tr><td>總支出</td><td colspan="2">$'+fmtInt(p.spent)+'</td></tr>'
+    +'<tr><td>剩餘（留返下期）</td><td colspan="2">$'+fmtInt(p.leftover)+'</td></tr></table>'
+    +'<p style="font-size:12px;color:#aaa">單式注數可以由上面生成器出；複式 7 碼每組揀 7 個號碼，7 個入面任何 6 個中晒就中頭獎。分配唔會提高中獎機率。</p>';
+}
+function applyFundCustom(){var v=parseInt(document.getElementById('fundCustom').value)||0; applyFund(v);}
 function checkWin(){
-  var nums=document.getElementById('myNums').value.trim().split(/\s+/).map(Number);
+  var raw=document.getElementById('myNums').value.trim().split(/\s+/).map(Number);
   var extra=parseInt(document.getElementById('myExtra').value)||0;
-  var win=window.__LAST_WIN__||[9,35,37,42,44,46]; var hit=nums.filter(function(n){return win.includes(n);}).length;
-  var prize = hit===6 ? '頭獎' : hit===5 ? '三獎' : hit===4 ? '四獎' : hit===3 ? '七獎' : '未中';
-  document.getElementById('winRes').innerHTML="<p>中咗 "+hit+" 個正選 "+(extra===(window.__LAST_EXTRA__||43)?" + 特別號":"")+" 派彩: "+prize+"<br>上期 ("+((window.__SYNC_DATA__&&window.__SYNC_DATA__.lastDraw)?window.__SYNC_DATA__.lastDraw.period:"")+"): "+win.join(" ")+" +"+(window.__LAST_EXTRA__||"")+"</p>";
+  var seen={}; var bad=raw.length!==6;
+  raw.forEach(function(n){ if(!(n>=1&&n<=49)||seen[n]) bad=true; seen[n]=1; });
+  if(bad){ alert('請輸入 6 個唔同嘅號碼（1-49），空格分開'); return; }
+  if(extra!==0 && (!(extra>=1&&extra<=49)||seen[extra])){ alert('特別號要係 1-49，而且唔可以同 6 個正選重複'); return; }
+  var win=window.__LAST_WIN__||[9,35,37,42,44,46]; var lastExtra=window.__LAST_EXTRA__||43;
+  var period=(window.__SYNC_DATA__&&window.__SYNC_DATA__.lastDraw)?window.__SYNC_DATA__.lastDraw.period:'';
+  var hit=raw.filter(function(n){return win.indexOf(n)!==-1;}).length;
+  var extraHit=extra!==0 && extra===lastExtra;
+  // 正確 7 個獎級（舊版 5 個當三獎、4 個當四獎係錯嘅）：5+特別=二獎、5=三獎、4+特別=四獎、4=五獎、3+特別=六獎、3=七獎
+  var div=0, amount=0, estimated=false;
+  if(window.MarksixAnalysis){
+    div=window.MarksixAnalysis.divisionOf({n:raw,x:extra},{n:win,x:lastExtra});
+    var draw=null;
+    if(window.__HISTORY__){ for(var i=0;i<window.__HISTORY__.length;i++){ if(window.__HISTORY__[i].p===period){ draw=window.__HISTORY__[i]; break; } } }
+    if(!draw) draw={n:win,x:lastExtra,pr:[0,0,0,9600,640,320,40],jp:0}; // 歷史未載入：四至七獎用 2026 年固定派彩，二三獎未知
+    var pr=window.MarksixAnalysis.prizeFor(div, draw);
+    amount=pr.amount; estimated=pr.estimated;
+  } else {
+    if(hit===6) div=1; else if(hit===5&&extraHit) div=2; else if(hit===5) div=3;
+    else if(hit===4&&extraHit) div=4; else if(hit===4) div=5; else if(hit===3&&extraHit) div=6; else if(hit===3) div=7;
+  }
+  var name=divName(div);
+  var prizeText=div ? name+(amount>0 ? '，每注 $'+fmtInt(amount)+(estimated?'（估計頭獎基金）':'') : '（該期派彩未載入）') : '未中';
+  document.getElementById('winRes').innerHTML="<p>中咗 "+hit+" 個正選"+(extraHit?" + 特別號":"")+" → "+prizeText+"<br>上期 ("+period+"): "+win.join(" ")+" +"+lastExtra+"（每注 $10 計）</p>";
   try{
     var diary = JSON.parse(localStorage.getItem('diary')||'[]');
-    diary.push({date:new Date().toISOString().slice(0,10), period:(window.__SYNC_DATA__&&window.__SYNC_DATA__.lastDraw?window.__SYNC_DATA__.lastDraw.period:''), nums:nums.join(' '), extra:extra, hit:hit, prize:prize});
+    diary.push({date:new Date().toISOString().slice(0,10), period:period, nums:raw.join(' '), extra:extra, hit:hit, extraHit:extraHit, div:div, prize:name, amount:amount});
     localStorage.setItem('diary', JSON.stringify(diary));
     renderDiary();
   }catch(e){}
@@ -244,15 +280,15 @@ function renderDiary(){
   try{
     var diary = JSON.parse(localStorage.getItem('diary')||'[]');
     var h = '<h4>投注日記 ('+diary.length+' 條)</h4>';
-    diary.slice(-10).reverse().forEach(function(d){ h += '<div style="font-size:13px;border-bottom:1px solid #333;padding:4px 0">'+d.date+' '+d.nums+' +'+d.extra+' 中'+d.hit+'個 '+d.prize+'</div>'; });
+    diary.slice(-10).reverse().forEach(function(d){ h += '<div style="font-size:13px;border-bottom:1px solid #333;padding:4px 0">'+d.date+' '+d.nums+' +'+d.extra+' 中'+d.hit+'個'+(d.extraHit?' +特別號':'')+' '+(d.prize||'')+(d.amount?' $'+fmtInt(d.amount):'')+'</div>'; });
     document.getElementById('diary').innerHTML = h;
   }catch(e){}
 }
 function exportCSV(){
-  var rows = [["日期","期數","號碼","特別號","中獎數","派彩"]];
+  var rows = [["日期","期數","號碼","特別號","中獎數","派彩","獎金"]];
   var diary = JSON.parse(localStorage.getItem('diary')||'[]');
   if(diary.length===0){ alert('日記係空嘅，冇嘢可以導出'); return; }
-  diary.forEach(function(d){ rows.push([d.date, d.period, d.nums, d.extra, d.hit||0, d.prize||'']); });
+  diary.forEach(function(d){ rows.push([d.date, d.period, d.nums, d.extra, d.hit||0, d.prize||'', d.amount||'']); });
   var csv = rows.map(function(r){ return r.join(','); }).join('\n');
   var blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '六合彩日記.csv'; a.click();
