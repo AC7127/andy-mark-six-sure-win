@@ -137,15 +137,55 @@ async function main() {
   // 4) 第一次跑乜都冇：用已驗證兜底開檔，唔好空手而回
   if (!lastDraw) {
     console.log('乜都抓唔到 + 冇舊檔, 用 11/24 兜底開檔');
-    lastDraw = { date: '2026-11-28', weekday: '星期六', period: '26/125', numbers: [17, 18, 22, 23, 35, 40], extra: 13, jackpotWinners: 1, second: '7.5注中 $1,063,250', third: '343.5注中 $61,900' };
-    nextDraw = { date: '2026-12-01', weekday: '星期二', time: '21:30', cutoff: '21:15', jackpot: '8,000,000', jackpotNote: '11/28頭獎已派, 回復$8M', snowball: '0', period: '26/126' };
-    previousDraw = { date: '2026-11-24', weekday: '星期二', period: '26/124', numbers: [1, 20, 26, 28, 35, 41], extra: 36, jackpotWinners: 0, second: '6注中 $1,140,540', third: '190注中 $96,040' };
+    lastDraw = { date: '2026-12-17', weekday: '星期四', period: '26/133', numbers: [9, 35, 37, 42, 44, 46], extra: 43, jackpotWinners: 1, jackpotAmount: '20322060', second: '0.5注中 $2,216,110', third: '80.5注中 $73,410' };
+    nextDraw = { date: '2026-12-19', weekday: '星期六', time: '21:30', cutoff: '21:15', jackpot: '8,000,000', jackpotNote: '12/17頭獎已派, 回復$8M', snowball: '0', period: '26/134' };
+    previousDraw = { date: '2026-12-15', weekday: '星期二', period: '26/132', numbers: [5, 12, 23, 26, 45, 46], extra: 13, jackpotWinners: 0, second: '4注中 $472,810', third: '94.5注中 $53,360' };
   }
 
   const source = scraped ? 'marksixinfo Action' : 'keep-old (今次抓唔到, 保留上次成功)';
   const out = { source, lastUpdate: new Date().toISOString(), lastDraw, nextDraw, previousDraw };
   fs.mkdirSync('data', { recursive: true });
   fs.writeFileSync('data/marksix.json', JSON.stringify(out, null, 2));
+  // V37：新一期同時追加去 data/history.json，分析同回測先會跟住新
+  // 四至七獎係固定派彩（2026 年：$9,600 / $640 / $320 / $40，每 $10 一注），馬會改派彩就要更新呢度。
+  // jp 用舊檔下期估計頭獎（即係呢期開獎前公布嘅估計頭獎基金），因為回測中頭獎嗰陣要一個估算。
+  if (scraped && lastDraw) {
+    try {
+      const hist = JSON.parse(fs.readFileSync('data/history.json', 'utf8'));
+      const draws = Array.isArray(hist.draws) ? hist.draws : [];
+      if (!draws.some((d) => d.p === lastDraw.period)) {
+        // pv 只喺上面抓取嗰個 block 入面用到，呢度改由 lastDraw 已解析好嘅欄位攞派彩
+        const amt = (s) => { const m = String(s || '').match(/\$([\d,]+)/); return m ? Number(m[1].replace(/,/g, '')) : 0; };
+        const estJp = old && old.nextDraw && old.nextDraw.period === lastDraw.period
+          ? Number(String(old.nextDraw.jackpot).replace(/,/g, '')) || 0 : 0;
+        draws.unshift({
+          p: lastDraw.period,
+          d: lastDraw.date,
+          n: [...lastDraw.numbers].sort((a, b) => a - b),
+          x: lastDraw.extra,
+          pr: [
+            Number(lastDraw.jackpotAmount) || 0,
+            amt(lastDraw.second),
+            amt(lastDraw.third),
+            9600, 640, 320, 40,
+          ],
+          jp: estJp,
+        });
+        draws.sort((a, b) => (a.d < b.d ? 1 : -1));
+        const trimmed = draws.slice(0, 500);
+        hist.draws = trimmed;
+        hist.count = trimmed.length;
+        hist.latest = trimmed[0].p;
+        hist.generated = new Date().toISOString().slice(0, 10);
+        fs.writeFileSync('data/history.json', JSON.stringify(hist, null, 1));
+        console.log('已追加去 history.json：', lastDraw.period, lastDraw.date, '共', trimmed.length, '期');
+      } else {
+        console.log('history.json 已有', lastDraw.period, '，唔使追加');
+      }
+    } catch (e) {
+      console.log('追加 history.json 失敗（marksix.json 不受影響）:', e.message);
+    }
+  }
   const dbg = {
     runAt: new Date().toISOString(),
     source,
