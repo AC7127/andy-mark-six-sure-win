@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "marksix-bot"
           git config user.email "bot@andy-mark-six.local"
-          git add data/marksix.json data/debug.json || echo "冇 data/marksix.json, 跳過"
+          git add data/marksix.json data/debug.json data/history.json || echo "冇 data/marksix.json, 跳過"
           git diff --cached --quiet && echo "冇變, 唔 commit" || git commit -m "auto: 六合彩同步 $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push || echo "冇嘢 push 或 push 失敗, 下次再試"
 
