@@ -136,10 +136,10 @@ async function main() {
 
   // 4) 第一次跑乜都冇：用已驗證兜底開檔，唔好空手而回
   if (!lastDraw) {
-    console.log('乜都抓唔到 + 冇舊檔, 用 11/24 兜底開檔');
-    lastDraw = { date: '2026-12-17', weekday: '星期四', period: '26/133', numbers: [9, 35, 37, 42, 44, 46], extra: 43, jackpotWinners: 1, jackpotAmount: '20322060', second: '0.5注中 $2,216,110', third: '80.5注中 $73,410' };
-    nextDraw = { date: '2026-12-19', weekday: '星期六', time: '21:30', cutoff: '21:15', jackpot: '8,000,000', jackpotNote: '12/17頭獎已派, 回復$8M', snowball: '0', period: '26/134' };
-    previousDraw = { date: '2026-12-15', weekday: '星期二', period: '26/132', numbers: [5, 12, 23, 26, 45, 46], extra: 13, jackpotWinners: 0, second: '4注中 $472,810', third: '94.5注中 $53,360' };
+    console.log('乜都抓唔到 + 冇舊檔, 用 12/24 兜底開檔');
+    lastDraw = { date: '2026-12-24', weekday: '星期四', period: '26/136', numbers: [8, 24, 26, 27, 40, 46], extra: 39, jackpotWinners: 1, jackpotAmount: '8000000', second: '', third: '49注中 $84,110' };
+    nextDraw = { date: '2026-12-27', weekday: '星期日', time: '21:30', cutoff: '21:15', jackpot: '8,000,000', jackpotNote: '', snowball: '0', period: '26/137' };
+    previousDraw = { date: '2026-12-22', weekday: '星期二', period: '26/135', numbers: [2, 19, 25, 29, 33, 42], extra: 15, jackpotWinners: 1, second: '3.5注中 $559,420', third: '69注中 $75,670' };
   }
 
   const source = scraped ? 'marksixinfo Action' : 'keep-old (今次抓唔到, 保留上次成功)';
