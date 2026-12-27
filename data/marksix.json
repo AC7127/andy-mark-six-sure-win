@@ -1,7 +1,35 @@
 {
   "source": "marksixinfo Action",
-  "lastUpdate": "2026-12-27T12:29:18.181Z",
+  "lastUpdate": "2026-12-27T21:46:54.466Z",
   "lastDraw": {
+    "date": "2026-12-27",
+    "weekday": "星期日",
+    "period": "26/137",
+    "numbers": [
+      1,
+      3,
+      17,
+      25,
+      26,
+      33
+    ],
+    "extra": 11,
+    "jackpotWinners": 0,
+    "jackpotAmount": "0",
+    "second": "8注中 $162,780",
+    "third": "91.2注中 $38,070"
+  },
+  "nextDraw": {
+    "date": "2026-12-29",
+    "weekday": "星期二",
+    "time": "21:30",
+    "cutoff": "21:15",
+    "jackpot": "",
+    "jackpotNote": "2026-12-27頭獎無人中, 多寶累積",
+    "snowball": "",
+    "period": "26/138"
+  },
+  "previousDraw": {
     "date": "2026-12-24",
     "weekday": "星期四",
     "period": "26/136",
@@ -18,33 +46,5 @@
     "jackpotAmount": "8000000",
     "second": "0注中 $0",
     "third": "49注中 $84,110"
-  },
-  "nextDraw": {
-    "date": "2026-12-27",
-    "weekday": "星期日",
-    "time": "21:30",
-    "cutoff": "21:15",
-    "jackpot": "8000000",
-    "jackpotNote": "",
-    "snowball": "",
-    "period": "26/137"
-  },
-  "previousDraw": {
-    "date": "2026-12-22",
-    "weekday": "星期二",
-    "period": "26/135",
-    "numbers": [
-      2,
-      19,
-      25,
-      29,
-      33,
-      42
-    ],
-    "extra": 15,
-    "jackpotWinners": 1.5,
-    "jackpotAmount": "6582660",
-    "second": "3.5注中 $559,420",
-    "third": "69注中 $75,670"
   }
 }
